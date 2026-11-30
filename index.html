@@ -33,11 +33,11 @@ button{background:none;border:0;padding:0;margin:0;font:inherit;color:inherit;le
 #proj.open .t{transform:none;transition:transform 1s cubic-bezier(.22,1,.36,1) calc(1.5s + var(--i)*.055s)}
 .col{position:absolute;inset:0}
 .blk{position:absolute;left:56%}
-.hd{top:27%}
-.facts{top:43%;display:grid;grid-template-columns:148px auto;column-gap:24px;row-gap:2px}
-.note{top:64%;max-width:340px;text-transform:none;font-weight:500;line-height:18px;white-space:nowrap}
+.hd{top:19%}
+.facts{top:33%;display:grid;grid-template-columns:148px auto;column-gap:24px;row-gap:2px}
+.note{top:52%;max-width:340px;text-transform:none;font-weight:500;line-height:18px;white-space:nowrap}
 #back{position:absolute;left:56%;bottom:28px;pointer-events:auto}
-.crd{top:calc(64% + 72px);max-width:340px;text-transform:none;font-weight:500;line-height:18px;color:var(--muted)}
+.crd{top:calc(52% + 64px);max-width:340px;text-transform:none;font-weight:500;line-height:18px;color:var(--muted)}
 .crd a{color:inherit}
 #proj.open .crd a{pointer-events:auto}
 #thumbs{position:fixed;left:0;top:0;z-index:2;display:flex;gap:12px;will-change:transform}
@@ -121,7 +121,7 @@ h1{position:fixed;left:55px;top:22px;margin:0;z-index:6;font:700 25px/30px Arvo,
 #more:hover{color:var(--ink)}
 #hbar{position:fixed;inset:0 0 auto;height:64px;background:var(--page);z-index:5;opacity:0;pointer-events:none;transition:opacity .3s}
 body.past #hbar{opacity:1}
-body.past #nums,body.past #cap,body.past #thumbs,body.past #proj,body.past #more{visibility:hidden}
+body.past #nums,body.past #cap,body.past #thumbs,body.past #proj,body.past #more,body.open #more{visibility:hidden}
 #land{position:relative;z-index:4;background:var(--page);padding-bottom:56px}
 .sec{display:grid;grid-template-columns:calc(56% - 55px) minmax(0,1fr);padding:clamp(88px,10vw,150px) 56px 0 55px;scroll-margin-top:40px}
 .sec>.hd2{padding-right:40px}
@@ -207,6 +207,38 @@ body.past #nums,body.past #cap,body.past #thumbs,body.past #proj,body.past #more
   .bf{grid-template-columns:minmax(0,1fr)}
   .prof{grid-template-columns:44px minmax(0,1fr)}.prof .mono{width:44px;height:44px;font-size:16px}.prof .pick{grid-column:2;justify-self:start}
 }
+
+/* hero leaves: ring UI fades and lifts as the content arrives */
+h1,#ctl{transition:none}
+#nums,#cap,#more,#thumbs{opacity:calc(1 - var(--leave,0)*1.6);transform:translateY(calc(var(--leave,0)*-24px))}
+#c{opacity:calc(1 - var(--leave,0)*.9)}
+#land{box-shadow:none}
+/* sections enter and leave as they cross the screen */
+.js-rv .rv{opacity:0;transform:translateY(36px);transition:opacity .9s cubic-bezier(.22,1,.36,1),transform .9s cubic-bezier(.22,1,.36,1);transition-delay:calc(var(--d,0)*70ms)}
+.js-rv .rv.in{opacity:1;transform:none}
+.js-rv .rv.out-up{opacity:0;transform:translateY(-28px);transition-duration:.5s;transition-delay:0s}
+.sec h2,.foot .big{transition:letter-spacing 1.1s cubic-bezier(.22,1,.36,1)}
+.js-rv .hd2.rv:not(.in) h2{letter-spacing:.04em}
+.wide-img,.rt img{transition:clip-path 1.2s cubic-bezier(.22,1,.36,1),transform 1.6s cubic-bezier(.22,1,.36,1)}
+.js-rv .rv:not(.in) .wide-img,.js-rv .rt.rv:not(.in) img,.js-rv .wide-img.rv:not(.in){clip-path:inset(0 0 100% 0);transform:scale(1.08)}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.prof{animation:rise .6s cubic-bezier(.22,1,.36,1) both;animation-delay:calc(var(--d,0)*60ms)}
+.cta,.chip{transition:transform .2s,opacity .2s,background-color .2s}
+.cta:active,.chip:active{transform:translateY(2px)}
+/* suggested companions on an opened place */
+.sug{top:calc(52% + 118px);max-width:none}
+.sug .row{display:flex;flex-wrap:wrap;gap:8px 10px;margin-top:6px}
+.sgb{display:flex;align-items:center;gap:10px;height:auto;min-height:44px;padding:6px 12px 6px 6px;background:var(--dot);color:var(--ink);text-align:left;text-transform:none;font-weight:500;letter-spacing:0;transition:background-color .2s,transform .2s}
+.sgb:hover{background:color-mix(in srgb,var(--dot) 60%,var(--muted))}
+.sgb:active{transform:translateY(2px)}
+.sgb i{width:32px;height:32px;flex:none;display:flex;align-items:center;justify-content:center;background:var(--ink);color:var(--page);font:700 13px Arvo,serif;font-style:normal}
+.sgb b{display:block;font-weight:700}.sgb small{display:block;font-size:12px;line-height:15px;color:var(--muted)}
+#proj.open .sgb{pointer-events:auto}
+@media (prefers-reduced-motion:reduce){
+  .js-rv .rv,.js-rv .rv.out-up{opacity:1;transform:none;transition:none}
+  .js-rv .rv:not(.in) .wide-img,.js-rv .rt.rv:not(.in) img,.js-rv .wide-img.rv:not(.in){clip-path:none;transform:none}
+  .prof{animation:none}
+}
 </style>
 </head>
 <body>
@@ -230,6 +262,7 @@ body.past #nums,body.past #cap,body.past #thumbs,body.past #proj,body.past #more
       <span class="m"><span class="t" id="n3" data-c="ink"></span></span>
     </div>
     <div class="blk crd"><span class="m"><span class="t" id="pCred" data-c="muted"></span></span></div>
+    <div class="blk sug"><span class="m"><span class="t mu" id="sgLab" data-c="muted">Suggested companions</span></span><span class="m"><span class="t"><span class="row" id="sgRow"></span></span></span></div>
   </div>
   <button id="back" type="button"><span class="m"><span class="t" data-c="ink">Back to the ring</span></span></button>
 </section>
@@ -700,7 +733,7 @@ let state='closed',openIdx=-1,tOpen=0,pTw=null,veilFloor=0,veilGoal=0,v1=0,veil=
 let soak=null,wanted=0,hoverTimer=0;
 let theme='light',drop=null;
 let ptr=null;
-let flat=0,curK=1/R,curX=0,curPos=2;
+let flat=0,curK=1/R,curX=0,curPos=2,heroLen=0;
 
 function buildPrints(){
   photos=TABLE.map(r=>{const c=hex(r[7]);return{tex:makeTex(new Uint8Array([c[0]*255,c[1]*255,c[2]*255,255])),aspect:2/3,kx:r[5],ky:r[6],url:A+r[1],credit:r[11]}});
@@ -753,6 +786,7 @@ function layout(){
   cam.l.x=cam.l.g=liftGoal(tilt);cam.l.v=0;
   cam.d.x=cam.d.g=distGoal(tilt);cam.d.v=0;
   Xp=Xpp=null;
+  heroLen=Math.round((n-1)*140);document.getElementById('hero').style.height=`calc(100svh + ${heroLen}px)`;
 }
 function readUiRects(){uiRects=[$('h1'),bTheme,bFront,bLoad,capEl,$('#more')].map(e=>e.getBoundingClientRect())}
 const liftGoal=p=>-H0*(.546-.322*(1-Math.cos(p)));
@@ -819,6 +853,7 @@ function fillProject(i){
   const p=prints[i];
   $('#pNo').textContent=`No ${pad(i+1)} / ${pad(n)}`;$('#pTitle').textContent=p.title;
   p.facts.forEach((f,k)=>{$('#fL'+(k+1)).textContent=f[0];$(['#fS','#fM','#fY','#fW'][k]).textContent=f[1]});
+  fillSuggest(i);
   const c=photos[i].credit;$('#pCred').innerHTML=`Photo: <a href="${c[1]}" target="_blank" rel="noopener">${c[0]}</a>, ${c[2]}`;
   $('#n1').textContent=p.note[0];$('#n2').textContent=p.note[1];$('#n3').textContent=p.note[2];
 }
@@ -831,7 +866,7 @@ function openProject(i){
   let rem=0;for(const g of glides)rem+=g.amt;
   let d=((i-(turn.target+rem))%n+n)%n;if(d>n/2)d-=n;
   if(d)addGlide(d,Math.min(2.2,1.5+.2*(Math.abs(d)-1)));
-  state='open';openIdx=i;tOpen=now;veilFloor=veil;wanted=0;
+  state='open';openIdx=i;tOpen=now;openSY=scrollY;veilFloor=veil;wanted=0;
   const P=pTw?tv(pTw,now):0;
   pTw=tween(P,1,0,2.4,E.open);
   const order=prints.map((p,j)=>j).sort((a,b)=>Math.abs(wrapC(cen[a]-cen[i]))-Math.abs(wrapC(cen[b]-cen[i])));
@@ -980,7 +1015,7 @@ function frame(ms){
     const t=now-soak.start,e=E.soak(clamp(t/soak.d));
     sk={front:mix(soak.near-.5*.56-.03,soak.far+.34+.03+.01,e),wave:.03*(1-.7*e),fade:sstep(t/.14),t};
   }
-  if(scrollY>Hh)return; // ring is covered by the content
+  if(scrollY>heroLen+Hh)return; // ring is covered by the content
   render(now,sk);
   ui(now,fdt,P);
 }
@@ -1193,13 +1228,13 @@ function endPtr(e,cancel){
 cv.addEventListener('pointerup',e=>endPtr(e,false));
 cv.addEventListener('pointercancel',e=>endPtr(e,true));
 addEventListener('wheel',e=>{
-  if(e.ctrlKey||scrollY>Hh*.5)return;
+  // vertical wheel is never blocked: it scrolls the page, and the scroll turns the ring (see onScroll)
+  if(e.ctrlKey||scrollY>heroLen)return;
+  if(state==='open'){closeProject();return}
   const side=Math.abs(e.deltaX)>Math.abs(e.deltaY)||e.shiftKey;
-  if(!side&&state!=='open')return; // vertical wheel scrolls down to the content
+  if(!side)return;
   e.preventDefault();
   const now=T();
-  if(now<wheelIgnore){wheelIgnore=Math.max(wheelIgnore,now+.25);return}
-  if(state==='open'){closeProject();wheelIgnore=now+.9;return}
   let d=Math.abs(e.deltaX)>Math.abs(e.deltaY)?e.deltaX:e.deltaY;
   d*=e.deltaMode===1?33:e.deltaMode===2?Hh:1;
   if(!d)return;
@@ -1208,7 +1243,7 @@ addEventListener('wheel',e=>{
 },{passive:false});
 addEventListener('keydown',e=>{
   if(e.key==='Escape'){closeProject();return}
-  if(scrollY>Hh*.5||(e.target.closest&&e.target.closest('#land')))return; // keys read the page once it is scrolled
+  if(scrollY>heroLen+Hh*.3||(e.target.closest&&e.target.closest('#land')))return; // keys read the page once it is scrolled
   const onBtn=e.target.closest&&e.target.closest('button,input,a,select,textarea');
   if(e.key==='ArrowLeft'||e.key==='ArrowRight'){
     e.preventDefault();
@@ -1233,7 +1268,16 @@ addEventListener('resize',()=>{cancelAnimationFrame(rzT);rzT=requestAnimationFra
 
 
 /* ---------- landing: scroll state ---------- */
-const onScroll=()=>{const past=scrollY>Hh*.5;document.body.classList.toggle('past',past);if(past&&state==='open')closeProject()};
+let lastSY=scrollY,openSY=0;
+const PER_PRINT=140; // px of scrolling per print while the hero is pinned
+function onScroll(){
+  const y=scrollY,dy=Math.min(y,heroLen)-Math.min(lastSY,heroLen);lastSY=y;
+  if(state==='open'&&Math.abs(y-openSY)>40)closeProject();
+  if(dy&&state!=='open'){turn.target+=dy/PER_PRINT;lastWheel=T()} // snaps to a print 0.16 s after scrolling stops
+  const k=Hh?clamp((y-heroLen)/(Hh*.6)):0;
+  document.body.classList.toggle('past',k>.5);
+  document.documentElement.style.setProperty('--leave',k.toFixed(3));
+}
 addEventListener('scroll',onScroll,{passive:true});onScroll();
 
 /* ---------- companion finder (Step 4) and booking request (Step 5) ---------- */
@@ -1254,7 +1298,7 @@ const plist=$('#plist'),fR=$('#fRoute'),fL=$('#fLang'),fN=$('#fN'),fD=$('#fDate'
 const initials=s=>s.split(' ').map(w=>w[0]).join('').slice(0,2);
 function renderPeople(){
   const list=PEOPLE.filter(p=>(!flt.lang||p.l.some(x=>x[0]===flt.lang))&&(!flt.route||p.r.includes(flt.route))&&(!flt.day||p.d.includes(flt.day)));
-  plist.innerHTML=list.length?list.map(p=>{const i=PEOPLE.indexOf(p);return `<article class="prof${chosen===i?' sel':''}">
+  plist.innerHTML=list.length?list.map((p,q)=>{const i=PEOPLE.indexOf(p);return `<article class="prof${chosen===i?' sel':''}" style="--d:${q}">
     <div class="mono" aria-hidden="true">${initials(p.n)}</div>
     <div><h3>${p.n}</h3><dl class="kv"><dt>Studies</dt><dd>${p.m}</dd><dt>Speaks</dt><dd>${p.l.map(x=>x[0]+' ('+x[1]+')').join(', ')}</dd><dt>Free</dt><dd>${p.d.map(x=>DAYS[x]).join(', ')}</dd><dt>Routes</dt><dd>${p.r.map(x=>x==='cg'?'Cầu Giấy':'Old Quarter').join(', ')}</dd><dt>Reviews</dt><dd>None yet, new companion</dd></dl></div>
     <button class="chip pick" type="button" data-i="${i}" aria-pressed="${chosen===i}">${chosen===i?'Chosen':'Choose'}</button></article>`}).join('')
@@ -1299,6 +1343,40 @@ $('#book').addEventListener('submit',e=>{
   msg.textContent='Your email app should open with the request written. Send it and we reply within 24 hours.';
 });
 renderPeople();fillForm();
+
+
+/* ---------- enter / leave effects for the content ---------- */
+document.documentElement.classList.add('js-rv');
+const rvSel='#land .hd2,#land .cp,#land .trio>div,#land .stats>div,#land .rt,#land .step,#land .kv,#land .tl,#land .faq details,#land .book,#land .filters>div,#land .wide-img,#land .fine,#land .cta,.foot .big,#land .itin li';
+document.querySelectorAll(rvSel).forEach(el=>{
+  if(el.closest('.prof,.book .bf'))return;
+  el.classList.add('rv');
+  const sib=[...el.parentElement.children].filter(c=>c.matches(rvSel));el.style.setProperty('--d',Math.min(sib.indexOf(el),6));
+});
+const rvIO=new IntersectionObserver(es=>es.forEach(e=>{
+  const el=e.target;
+  if(e.isIntersecting){el.classList.add('in');el.classList.remove('out-up')}
+  else{el.classList.remove('in');el.classList.toggle('out-up',e.boundingClientRect.top<0)} // leaves upward, re-enters from below
+}),{rootMargin:'-6% 0px -10% 0px'});
+document.querySelectorAll('#land .rv').forEach(el=>rvIO.observe(el));
+
+/* ---------- suggested companions for an opened place ---------- */
+function routeOf(i){const f=prints[i].facts.find(x=>x[0]==='Route');return f?(f[1]===OQ?'oq':'cg'):''}
+function fillSuggest(i){
+  const r=routeOf(i),pool=PEOPLE.map((p,k)=>[p,k]).filter(([p])=>!r||p.r.includes(r));
+  const pick=[0,1,2].map(j=>pool[(i+j)%pool.length]).filter((v,j,a)=>a.indexOf(v)===j);
+  $('#sgLab').textContent=r?`Suggested companions for this walk`:'Companions you could walk with';
+  $('#sgRow').innerHTML=pick.map(([p,k])=>`<button class="sgb" type="button" data-k="${k}" data-r="${r}"><i aria-hidden="true">${initials(p.n)}</i><span><b>${p.n}</b><small>${p.l.map(x=>x[0]).join(', ')} · ${p.d.map(x=>DAYS[x]).join(', ')}</small></span></button>`).join('');
+}
+$('#sgRow').addEventListener('click',e=>{
+  const b=e.target.closest('.sgb');if(!b)return;
+  chosen=+b.dataset.k;const r=b.dataset.r;
+  flt.lang='';flt.day='';flt.route=r;
+  document.querySelectorAll('.chips[data-f]').forEach(g=>g.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',c.dataset.v===flt[g.dataset.f])));
+  renderPeople();fillForm();if(r)fR.value=r;summary();
+  closeProject();
+  setTimeout(()=>$('#find').scrollIntoView({behavior:reduced?'auto':'smooth'}),reduced?0:350);
+});
 
 /* ---------- start ---------- */
 buildPrints();
