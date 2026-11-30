@@ -786,7 +786,7 @@ function layout(){
   cam.l.x=cam.l.g=liftGoal(tilt);cam.l.v=0;
   cam.d.x=cam.d.g=distGoal(tilt);cam.d.v=0;
   Xp=Xpp=null;
-  heroLen=Math.round((n-1)*140);document.getElementById('hero').style.height=`calc(100svh + ${heroLen}px)`;
+  heroLen=0; // the first screen is not pinned; it scrolls away like any landing page
 }
 function readUiRects(){uiRects=[$('h1'),bTheme,bFront,bLoad,capEl,$('#more')].map(e=>e.getBoundingClientRect())}
 const liftGoal=p=>-H0*(.546-.322*(1-Math.cos(p)));
@@ -1227,20 +1227,8 @@ function endPtr(e,cancel){
 }
 cv.addEventListener('pointerup',e=>endPtr(e,false));
 cv.addEventListener('pointercancel',e=>endPtr(e,true));
-addEventListener('wheel',e=>{
-  // vertical wheel is never blocked: it scrolls the page, and the scroll turns the ring (see onScroll)
-  if(e.ctrlKey||scrollY>heroLen)return;
-  if(state==='open'){closeProject();return}
-  const side=Math.abs(e.deltaX)>Math.abs(e.deltaY)||e.shiftKey;
-  if(!side)return;
-  e.preventDefault();
-  const now=T();
-  let d=Math.abs(e.deltaX)>Math.abs(e.deltaY)?e.deltaX:e.deltaY;
-  d*=e.deltaMode===1?33:e.deltaMode===2?Hh:1;
-  if(!d)return;
-  const i=Math.round(turn.target),dist=d>0?posToPx(i+1)-posToPx(i):posToPx(i)-posToPx(i-1);
-  turn.target+=d/dist;lastWheel=now;
-},{passive:false});
+// passive: the wheel always scrolls the page natively and never waits for the WebGL frame
+addEventListener('wheel',()=>{if(state==='open')closeProject()},{passive:true});
 addEventListener('keydown',e=>{
   if(e.key==='Escape'){closeProject();return}
   if(scrollY>heroLen+Hh*.3||(e.target.closest&&e.target.closest('#land')))return; // keys read the page once it is scrolled
@@ -1250,6 +1238,7 @@ addEventListener('keydown',e=>{
     if(state==='open'){closeProject();return}
     addGlide(e.key==='ArrowRight'?1:-1,1.5);return;
   }
+  if(e.target!==cv&&e.key!=='Enter')return; // up/down/space scroll the page unless the ring itself has focus
   if(e.key==='ArrowUp'||e.key==='ArrowDown'){
     e.preventDefault();
     if(state==='closed')tilt=clamp(tilt+(e.key==='ArrowDown'?12:-12)*DEG,-78*DEG,84*DEG);
@@ -1269,12 +1258,12 @@ addEventListener('resize',()=>{cancelAnimationFrame(rzT);rzT=requestAnimationFra
 
 /* ---------- landing: scroll state ---------- */
 let lastSY=scrollY,openSY=0;
-const PER_PRINT=140; // px of scrolling per print while the hero is pinned
+const PER_PRINT=160; // px of scrolling per print while the first screen scrolls away
 function onScroll(){
-  const y=scrollY,dy=Math.min(y,heroLen)-Math.min(lastSY,heroLen);lastSY=y;
+  const y=scrollY,dy=Math.min(y,Hh)-Math.min(lastSY,Hh);lastSY=y;
   if(state==='open'&&Math.abs(y-openSY)>40)closeProject();
   if(dy&&state!=='open'){turn.target+=dy/PER_PRINT;lastWheel=T()} // snaps to a print 0.16 s after scrolling stops
-  const k=Hh?clamp((y-heroLen)/(Hh*.6)):0;
+  const k=Hh?clamp(y/(Hh*.7)):0;
   document.body.classList.toggle('past',k>.5);
   document.documentElement.style.setProperty('--leave',k.toFixed(3));
 }
