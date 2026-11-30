@@ -16,7 +16,8 @@
 :root[data-theme=dark]{--page:#4a1448;--ink:#fcf7fc;--muted:#a78aa6;--dot:#714670}
 *,*::before,*::after{box-sizing:border-box}
 html{scroll-behavior:smooth}
-html,body{margin:0;overflow-x:hidden;overscroll-behavior-y:none;background:var(--page)}
+html{overflow-x:clip;overscroll-behavior-y:none}
+html,body{margin:0;background:var(--page)} /* clip, not hidden: hidden would turn body into its own scroll box that swallows the wheel */
 body{font:700 13.4px/16px Roboto,Arial,sans-serif;color:var(--ink);text-transform:uppercase;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
 button{background:none;border:0;padding:0;margin:0;font:inherit;color:inherit;letter-spacing:inherit;text-transform:inherit;height:24px;cursor:pointer;white-space:nowrap}
 :focus-visible{outline:2px solid var(--muted);outline-offset:3px}
@@ -987,7 +988,9 @@ const shown=new Set();
 function frame(ms){
   requestAnimationFrame(frame);
   const now=ms/1000,fdt=clamp(now-last,1/240,1/30);last=now;
-  if(lastWheel&&now-lastWheel>.16){turn.target=Math.round(turn.target);lastWheel=0}
+  if(lastWheel&&now-lastWheel>.16){ // snap in the direction of the wheel, so even one small notch moves a whole print
+    const t0=turn.target;turn.target=wheelDir>0?Math.ceil(t0-1e-3):wheelDir<0?Math.floor(t0+1e-3):Math.round(t0);
+    ringAcc=clamp(ringAcc+turn.target-t0,0,n-1);lastWheel=0;wheelDir=0}
   for(let s=0;s<2;s++)step(fdt/2,now-fdt/2+s*fdt/2);
   const P=pTw?tv(pTw,now):0;
   if(state==='closing'&&now>=pTw.start+pTw.d){state='closed';openIdx=-1;box=null}
@@ -1227,8 +1230,23 @@ function endPtr(e,cancel){
 }
 cv.addEventListener('pointerup',e=>endPtr(e,false));
 cv.addEventListener('pointercancel',e=>endPtr(e,true));
-// passive: the wheel always scrolls the page natively and never waits for the WebGL frame
-addEventListener('wheel',()=>{if(state==='open')closeProject()},{passive:true});
+// At the top of the page the wheel turns the ring sideways, one print at a time; after the last print
+// (or back at the first) it lets go and the page scrolls vertically as normal.
+let ringAcc=0,wheelDir=0; // how far the wheel has turned the ring, in prints, from 0 to n-1
+addEventListener('wheel',e=>{
+  if(e.ctrlKey)return;
+  if(state==='open'){closeProject();return}
+  if(scrollY>1||e.target.closest&&e.target.closest('#land'))return; // the rest of the page scrolls natively
+  let d=Math.abs(e.deltaX)>Math.abs(e.deltaY)?e.deltaX:e.deltaY;
+  d*=e.deltaMode===1?33:e.deltaMode===2?Hh:1;
+  if(!d)return;
+  if((d>0&&ringAcc>=n-1-1e-3)||(d<0&&ringAcc<=1e-3))return; // at either end: hand over to the page
+  e.preventDefault();
+  const i=Math.round(turn.target),dist=d>0?posToPx(i+1)-posToPx(i):posToPx(i)-posToPx(i-1);
+  const step=clamp(d/dist,-ringAcc,n-1-ringAcc);
+  ringAcc+=step;turn.target+=step;lastWheel=T();wheelDir=Math.sign(step);
+  if(lastWheel&&ringAcc>=n-1-1e-3)ringAcc=n-1;
+},{passive:false});
 addEventListener('keydown',e=>{
   if(e.key==='Escape'){closeProject();return}
   if(scrollY>heroLen+Hh*.3||(e.target.closest&&e.target.closest('#land')))return; // keys read the page once it is scrolled
@@ -1258,11 +1276,9 @@ addEventListener('resize',()=>{cancelAnimationFrame(rzT);rzT=requestAnimationFra
 
 /* ---------- landing: scroll state ---------- */
 let lastSY=scrollY,openSY=0;
-const PER_PRINT=160; // px of scrolling per print while the first screen scrolls away
 function onScroll(){
-  const y=scrollY,dy=Math.min(y,Hh)-Math.min(lastSY,Hh);lastSY=y;
+  const y=scrollY;lastSY=y;
   if(state==='open'&&Math.abs(y-openSY)>40)closeProject();
-  if(dy&&state!=='open'){turn.target+=dy/PER_PRINT;lastWheel=T()} // snaps to a print 0.16 s after scrolling stops
   const k=Hh?clamp(y/(Hh*.7)):0;
   document.body.classList.toggle('past',k>.5);
   document.documentElement.style.setProperty('--leave',k.toFixed(3));
