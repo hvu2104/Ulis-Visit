@@ -1,0 +1,1311 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cultural Companion, Hanoi by alley</title>
+<meta name="description" content="Cultural Companion is a student-led project in Hanoi: language students walk international travellers through alleys, markets and street food, 2.5 to 3 hours, 1 to 4 guests, 300,000 to 450,000 VND per group.">
+<meta name="theme-color" content="#fcf7fc">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%234a1448'/%3E%3Crect x='10.5' y='10.5' width='11' height='11' fill='none' stroke='%23fcf7fc' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="https://fonts.gstatic.com/s/roboto/v51/KFO7CnqEu92Fr1ME7kSn66aGLdTylUAMa3yUBA.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="https://fonts.gstatic.com/s/arvo/v23/tDbM2oWUg0MKoZw1-LPK8w.woff2">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@500;700&display=block">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Arvo:wght@700&display=block">
+<style>
+:root{--page:#fcf7fc;--ink:#4a1448;--muted:#8a6689;--dot:#dccedc}
+:root[data-theme=dark]{--page:#4a1448;--ink:#fcf7fc;--muted:#a78aa6;--dot:#714670}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+html,body{margin:0;overflow-x:hidden;overscroll-behavior-y:none;background:var(--page)}
+body{font:700 13.4px/16px Roboto,Arial,sans-serif;color:var(--ink);text-transform:uppercase;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+button{background:none;border:0;padding:0;margin:0;font:inherit;color:inherit;letter-spacing:inherit;text-transform:inherit;height:24px;cursor:pointer;white-space:nowrap}
+:focus-visible{outline:2px solid var(--muted);outline-offset:3px}
+#c:focus,#c:focus-visible{outline:none}
+#c{position:fixed;inset:0;width:100%;height:100%;display:block;cursor:grab;touch-action:pan-y}
+#c.drag{cursor:grabbing}
+#nums{position:fixed;inset:0;z-index:2;pointer-events:none;overflow:hidden}
+#nums span{position:absolute;left:0;top:0;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+#nums span.f{color:var(--ink)}
+.mu{color:var(--muted)}
+#proj{position:fixed;inset:0;z-index:2;letter-spacing:.03em;pointer-events:none}
+.m{display:block;overflow:hidden}
+.t{display:block;transform:translateY(105%);transition:transform .28s cubic-bezier(.4,0,1,1)}
+#proj.open .t{transform:none;transition:transform 1s cubic-bezier(.22,1,.36,1) calc(1.5s + var(--i)*.055s)}
+.col{position:absolute;inset:0}
+.blk{position:absolute;left:56%}
+.hd{top:27%}
+.facts{top:43%;display:grid;grid-template-columns:148px auto;column-gap:24px;row-gap:2px}
+.note{top:64%;max-width:340px;text-transform:none;font-weight:500;line-height:18px;white-space:nowrap}
+#back{position:absolute;left:56%;bottom:28px;pointer-events:auto}
+.crd{top:calc(64% + 72px);max-width:340px;text-transform:none;font-weight:500;line-height:18px;color:var(--muted)}
+.crd a{color:inherit}
+#proj.open .crd a{pointer-events:auto}
+#thumbs{position:fixed;left:0;top:0;z-index:2;display:flex;gap:12px;will-change:transform}
+#thumbs button{width:72px;height:54px;flex:none;background-repeat:no-repeat;background-color:#3a2a3c;opacity:.55;clip-path:inset(0 0 100% 0);transition:clip-path .28s cubic-bezier(.4,0,1,1),opacity .9s cubic-bezier(.22,.61,.36,1)}
+#thumbs.open button{clip-path:inset(0);transition:clip-path 1.1s cubic-bezier(.22,1,.36,1) calc(1.8s + var(--i)*.07s),opacity .9s cubic-bezier(.22,.61,.36,1)}
+#thumbs button.on{opacity:1}
+h1{position:fixed;left:55px;top:22px;margin:0;z-index:6;font:700 25px/30px Arvo,serif;white-space:nowrap}
+#ctl{position:fixed;right:56px;top:18.5px;z-index:6;display:flex;gap:36px}
+#cap{position:fixed;right:54px;bottom:33px;z-index:3;display:flex;gap:22px;pointer-events:none}
+#cnt{word-spacing:4px;font-variant-numeric:tabular-nums;white-space:nowrap}
+#ttlm{max-width:34vw}
+#ttl{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#file{position:fixed;left:0;top:0;width:1px;height:1px;clip-path:inset(50%);overflow:hidden;opacity:0}
+#fb{display:none;position:fixed;inset:0;margin:0;padding:24px;align-items:center;justify-content:center;text-align:center;text-transform:none}
+
+@media (min-aspect-ratio:21/20) and (max-width:1100px){
+  body{font-size:12.5px}
+  h1{left:28px}
+  #ctl{right:28px;gap:24px}
+  #cap{right:28px;gap:16px}
+  .blk,#back{left:53%}
+  .facts{grid-template-columns:84px auto;column-gap:16px}
+}
+@media (min-width:2100px) and (min-aspect-ratio:21/20){
+  body{font-size:max(17px,.8vw);line-height:1.22}
+  h1{left:3.2vw;top:2.1vw;font-size:1.6vw;line-height:1.2}
+  #ctl{right:3.2vw;top:2.2vw;gap:2.2vw}
+  #ctl button{height:auto;min-height:24px}
+  #cap{right:3.2vw;bottom:2.3vw;gap:1.4vw}
+  .facts{grid-template-columns:9vw auto}
+  .note{max-width:24vw;line-height:1.35}
+  #back{bottom:2.1vw;height:auto;min-height:24px}
+  #thumbs{gap:18px}
+  #thumbs button{width:120px;height:90px}
+}
+@media (min-aspect-ratio:21/20) and (max-height:520px),(min-aspect-ratio:21/20) and (max-width:860px){
+  body{font-size:11.5px;line-height:15px}
+  h1{left:20px;top:10px;font-size:20px;line-height:24px}
+  #ctl{right:20px;top:13px;gap:18px}
+  #cap{right:20px;bottom:14px;gap:12px}
+  .col{inset:60px 16px 46px 47%;display:flex;flex-direction:column;justify-content:center;gap:14px}
+  .blk{position:static}
+  .facts{grid-template-columns:62px auto;column-gap:12px;row-gap:0}
+  .note{font-size:11px;line-height:15px}
+  #back{left:47%;bottom:10px}
+  #thumbs{gap:6px}
+  #thumbs button{width:48px;height:36px}
+}
+@media (max-aspect-ratio:21/20){
+  body{font-size:12.5px}
+  h1{left:24px;top:18px}
+  #ctl{right:24px;top:21px;gap:24px}
+  #cap{right:24px;bottom:24px;gap:16px}
+  .col{inset:auto 24px 68px 24px;display:flex;flex-direction:column;gap:14px}
+  .blk{position:static}
+  .facts{grid-template-columns:92px auto;column-gap:16px;row-gap:0}
+  #back{left:24px;bottom:20px}
+  #thumbs{gap:8px}
+  #thumbs button{width:60px;height:45px}
+}
+@media (max-aspect-ratio:21/20) and (max-width:560px){
+  body{font-size:11.5px;line-height:15px}
+  h1{left:16px;top:12px;font-size:22px;line-height:26px}
+  #ctl{left:16px;right:16px;top:46px;gap:20px}
+  #cap{right:16px;bottom:16px;gap:10px}
+  .col{inset:auto 16px 56px 16px;gap:12px}
+  .facts{grid-template-columns:70px auto;column-gap:12px}
+  .note{font-size:11px;line-height:15px}
+  #back{left:16px;bottom:12px}
+  #thumbs{gap:7px}
+  #thumbs button{width:52px;height:39px}
+}
+@media (max-width:400px){ body.open #ttlm{display:none} }
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition-duration:.01ms!important;transition-delay:0s!important;animation-duration:.01ms!important}
+}
+
+/* ---------- landing content below the ring ---------- */
+#hero{height:100svh}
+#more{position:fixed;left:55px;bottom:33px;z-index:3;color:var(--muted);text-decoration:none}
+#more:hover{color:var(--ink)}
+#hbar{position:fixed;inset:0 0 auto;height:64px;background:var(--page);z-index:5;opacity:0;pointer-events:none;transition:opacity .3s}
+body.past #hbar{opacity:1}
+body.past #nums,body.past #cap,body.past #thumbs,body.past #proj,body.past #more{visibility:hidden}
+#land{position:relative;z-index:4;background:var(--page);padding-bottom:56px}
+.sec{display:grid;grid-template-columns:calc(56% - 55px) minmax(0,1fr);padding:clamp(88px,10vw,150px) 56px 0 55px;scroll-margin-top:40px}
+.sec>.hd2{padding-right:40px}
+.lab{color:var(--muted);display:block;margin-bottom:12px}
+.sec h2{font:700 clamp(30px,3.2vw,48px)/1.05 Arvo,serif;margin:0;text-transform:none;letter-spacing:-.01em;max-width:13ch}
+.cp{text-transform:none;font-weight:500;font-size:16px;line-height:24px;max-width:560px;margin:0 0 16px}
+.cp b{font-weight:700}
+.kv{display:grid;grid-template-columns:148px minmax(0,1fr);column-gap:24px;row-gap:6px;margin:0 0 28px;max-width:640px}
+.kv dt{color:var(--muted)}.kv dd{margin:0}
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin:8px 0 8px}
+.trio h3,.step h3,.rt h3{font:700 19px/1.2 Arvo,serif;text-transform:none;margin:0 0 8px}
+.trio p,.step p{text-transform:none;font-weight:500;font-size:15px;line-height:22px;margin:0}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 28px;margin-bottom:24px}
+.stats b{display:block;font:700 clamp(34px,3.4vw,52px)/1 Arvo,serif;margin-bottom:8px}
+.stats span{text-transform:none;font-weight:500;font-size:15px;line-height:21px;display:block}
+.fine{text-transform:none;font-weight:500;font-size:13.4px;line-height:20px;color:var(--muted);max-width:560px;margin:0}
+.fine a,.cp a{color:inherit}
+.rt{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:28px;margin-bottom:48px}
+.rt img,.wide-img{width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;display:block}
+.wide-img{aspect-ratio:16/9;margin-bottom:28px}
+.itin{list-style:none;padding:0;margin:0 0 20px;display:grid;gap:10px}
+.itin li{display:grid;grid-template-columns:64px minmax(0,1fr);text-transform:none;font-weight:500;font-size:15px;line-height:22px}
+.itin li b{font-variant-numeric:tabular-nums;text-transform:uppercase;font-weight:700}
+.steps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 32px;counter-reset:s}
+.step{counter-increment:s}
+.step h3::before{content:counter(s) ". ";color:var(--muted)}
+.tl{display:grid;grid-template-columns:148px minmax(0,1fr);column-gap:24px;row-gap:8px;margin:0 0 28px}
+.tl dt{color:var(--muted);font-variant-numeric:tabular-nums}.tl dd{margin:0;text-transform:none;font-weight:500;font-size:15px}
+.cta{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;background:var(--ink);color:var(--page);text-decoration:none;border:0;cursor:pointer;font:inherit;letter-spacing:.03em}
+.cta:hover{opacity:.85}
+.faq details{padding:14px 0;border-top:2px solid var(--dot)}
+.faq details:last-child{border-bottom:2px solid var(--dot)}
+.faq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px;min-height:24px}
+.faq summary::after{content:"+";color:var(--muted)}.faq details[open] summary::after{content:"–"}
+.faq summary::-webkit-details-marker{display:none}
+.faq details p{margin:10px 0 0}
+/* companion finder */
+.find{grid-column:1/-1}
+.filters{display:flex;flex-wrap:wrap;gap:20px 36px;margin:28px 0 24px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chip{min-height:32px;padding:0 12px;border:0;background:var(--dot);color:var(--ink);font:inherit;letter-spacing:.03em;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--page)}
+.chip:hover{outline:2px solid var(--muted);outline-offset:0}
+.fgrid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:40px;align-items:start}
+.plist{display:grid;gap:2px}
+.prof{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:18px;padding:18px 0;border-top:2px solid var(--dot);align-items:start}
+.prof .mono{width:56px;height:56px;background:var(--ink);color:var(--page);display:flex;align-items:center;justify-content:center;font:700 20px Arvo,serif}
+.prof h3{font:700 19px/1.2 Arvo,serif;text-transform:none;margin:0 0 6px}
+.prof .kv{grid-template-columns:96px minmax(0,1fr);row-gap:3px;margin:0}
+.prof .kv dd{text-transform:none;font-weight:500}
+.prof.sel{background:color-mix(in srgb,var(--dot) 55%,transparent)}
+.prof .pick{align-self:center}
+.empty{text-transform:none;font-weight:500;font-size:15px}
+.book{position:sticky;top:84px;background:color-mix(in srgb,var(--dot) 45%,var(--page));padding:24px}
+.book h3{font:700 22px/1.2 Arvo,serif;text-transform:none;margin:0 0 6px}
+.bf{display:grid;grid-template-columns:1fr 1fr;gap:14px 16px;margin-top:18px}
+.bf label{display:grid;gap:6px}
+.bf .full{grid-column:1/-1}
+.bf input,.bf select,.bf textarea{font:500 15px/20px Roboto,Arial,sans-serif;text-transform:none;color:var(--ink);background:var(--page);border:2px solid var(--dot);border-radius:0;padding:10px;min-height:44px;width:100%;user-select:text;-webkit-user-select:text}
+.bf input:focus,.bf select:focus,.bf textarea:focus{border-color:var(--muted);outline:none}
+.sum{grid-column:1/-1;background:var(--page);padding:14px 16px}
+.sum .kv{grid-template-columns:96px minmax(0,1fr);margin:0;row-gap:3px}
+.sum dd{text-transform:none;font-weight:500}
+.bf .cta{grid-column:1/-1;justify-content:center;min-height:48px}
+.foot{display:grid;grid-template-columns:calc(56% - 55px) minmax(0,1fr);padding:clamp(88px,10vw,150px) 56px 0 55px}
+.foot .big{font:700 clamp(40px,7.4vw,120px)/.95 Arvo,serif;grid-column:1/-1;margin:56px 0 0;white-space:nowrap;overflow:hidden}
+@media (min-aspect-ratio:21/20) and (max-width:1100px){.sec,.foot{padding-left:28px;padding-right:28px;grid-template-columns:calc(53% - 28px) minmax(0,1fr)}#more{left:28px}}
+@media (min-aspect-ratio:21/20) and (max-height:520px),(min-aspect-ratio:21/20) and (max-width:860px){#more{left:20px;bottom:14px}#hbar{height:48px}}
+@media (max-width:860px),(max-aspect-ratio:21/20){
+  .sec,.foot{grid-template-columns:minmax(0,1fr);padding:88px 24px 0}
+  .sec>.hd2{padding:0 0 28px}
+  .fgrid{grid-template-columns:minmax(0,1fr)}
+  .book{position:static}
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-aspect-ratio:21/20){#more{left:24px;bottom:24px}}
+@media (max-width:560px){
+  .sec,.foot{padding:72px 16px 0}
+  #more{left:16px;bottom:16px}#hbar{height:80px}
+  .trio,.steps{grid-template-columns:minmax(0,1fr)}
+  .rt{grid-template-columns:minmax(0,1fr)}.rt img{aspect-ratio:16/9}
+  .kv,.tl{grid-template-columns:96px minmax(0,1fr);column-gap:14px}
+  .bf{grid-template-columns:minmax(0,1fr)}
+  .prof{grid-template-columns:44px minmax(0,1fr)}.prof .mono{width:44px;height:44px;font-size:16px}.prof .pick{grid-column:2;justify-self:start}
+}
+</style>
+</head>
+<body>
+<canvas id="c" tabindex="0" aria-label="A ring of Hanoi photographs, one for each stop and each part of Cultural Companion. Left and right arrows turn it, up and down tilt it, Enter opens the front print."></canvas>
+<div id="nums" aria-hidden="true"></div>
+<section id="proj" inert>
+  <div class="col">
+    <div class="blk hd">
+      <span class="m"><span class="t mu" id="pNo" data-c="muted">NO 03 / 14</span></span>
+      <span class="m"><span class="t" id="pTitle" data-c="ink">Alley coffee</span></span>
+    </div>
+    <div class="blk facts">
+      <span class="m"><span class="t mu" id="fL1" data-c="muted"></span></span><span class="m"><span class="t" id="fS" data-c="ink"></span></span>
+      <span class="m"><span class="t mu" id="fL2" data-c="muted"></span></span><span class="m"><span class="t" id="fM" data-c="ink"></span></span>
+      <span class="m"><span class="t mu" id="fL3" data-c="muted"></span></span><span class="m"><span class="t" id="fY" data-c="ink"></span></span>
+      <span class="m"><span class="t mu" id="fL4" data-c="muted"></span></span><span class="m"><span class="t" id="fW" data-c="ink"></span></span>
+    </div>
+    <div class="blk note">
+      <span class="m"><span class="t" id="n1" data-c="ink"></span></span>
+      <span class="m"><span class="t" id="n2" data-c="ink"></span></span>
+      <span class="m"><span class="t" id="n3" data-c="ink"></span></span>
+    </div>
+    <div class="blk crd"><span class="m"><span class="t" id="pCred" data-c="muted"></span></span></div>
+  </div>
+  <button id="back" type="button"><span class="m"><span class="t" data-c="ink">Back to the ring</span></span></button>
+</section>
+<div id="thumbs" inert></div>
+<h1 data-c="ink">Cultural Companion</h1>
+<div id="ctl">
+  <button id="bTheme" type="button" data-c="ink">Dark</button>
+  <button id="bFront" type="button" data-c="ink">Front view</button>
+  <button id="bLoad" type="button" data-c="ink">Book a walk</button>
+</div>
+<div id="cap"><span id="cnt" data-c="ink">03 / 14</span><span class="m" id="ttlm"><span id="ttl" data-c="ink">Alley coffee</span></span></div>
+
+<a id="more" href="#about">Explore below</a>
+<div id="hbar" aria-hidden="true"></div>
+<div id="hero" aria-hidden="true"></div>
+<main id="land">
+
+<section class="sec" id="about" aria-labelledby="h-about">
+  <div class="hd2"><span class="lab">About</span><h2 id="h-about">Hanoi, with a student who lives here</h2></div>
+  <div>
+    <p class="cp">Cultural Companion connects international travellers with language students in Hanoi. A student walks with you for 2.5 to 3 hours through alleys, markets and street food, in English, Korean, Chinese or Japanese, for 300,000 to 450,000 VND for the whole group.</p>
+    <div class="trio">
+      <div><h3>Easy to connect</h3><p>See each companion's profile, languages and free times, and choose the one who suits you.</p></div>
+      <div><h3>Real local life</h3><p>Stories, places and everyday food close to how people in Hanoi actually live.</p></div>
+      <div><h3>Learning both ways</h3><p>You get a local friend; students practise languages and real conversation across cultures.</p></div>
+    </div>
+    <p class="fine">Cultural Companion is a learning project by Group 114, students at the University of Languages and International Studies (ULIS), VNU Hanoi. It is not an official service of the university.</p>
+  </div>
+</section>
+
+<section class="sec" id="why" aria-labelledby="h-why">
+  <div class="hd2"><span class="lab">Why we started</span><h2 id="h-why">Students need real conversations</h2></div>
+  <div>
+    <p class="cp">In October 2026 we surveyed 81 ULIS students from every faculty. They have the languages, but few chances to use them outside class.</p>
+    <div class="stats">
+      <div><b>69.1%</b><span>speak slowly because they translate in their head</span></div>
+      <div><b>77.8%</b><span>practise mostly in class; only 18.5% in language clubs</span></div>
+      <div><b>60.5%</b><span>rarely or never talk with native speakers or travellers</span></div>
+      <div><b>86.4%</b><span>want proper training and a certificate before guiding</span></div>
+      <div><b>64.2%</b><span>are drawn by the chance of extra income</span></div>
+      <div><b>96.3%</b><span>would join (45.7%) or are considering it (50.6%)</span></div>
+    </div>
+    <p class="cp">Travellers who plan their own trips want local culture at a fair price. Commercial tours can be expensive and free walking tours follow fixed routes. Student guiding today happens through scattered Facebook posts and emails, with no single place to compare profiles, languages, free times and reviews. This page is that place.</p>
+    <p class="fine">Source: ULIS student survey by Group 114, October 2026, multiple answers allowed. What travellers want is still a working assumption, to be tested during the trial.</p>
+  </div>
+</section>
+
+<section class="sec" id="routes" aria-labelledby="h-routes">
+  <div class="hd2"><span class="lab">Routes</span><h2 id="h-routes">Two walks to start with</h2></div>
+  <div>
+    <article class="rt">
+      <img src="assets/hanoi-coffee-shop.jpg" alt="A café in Hanoi" loading="lazy" width="1024" height="681">
+      <div>
+        <h3>Cầu Giấy alleys: student life and local corners</h3>
+        <dl class="kv"><dt>Length</dt><dd>2.5–3 hours</dd><dt>Where</dt><dd>Cầu Giấy: local eateries, a neighbourhood market, cafés, student spots</dd><dt>Languages</dt><dd>English, Korean, Chinese or Japanese</dd><dt>Guests</dt><dd>1–4 per walk</dd><dt>Fee</dt><dd>300,000–450,000 VND per group</dd></dl>
+        <p class="cp">See how Hanoi's students live, taste the food they eat every day, sit down for iced tea on plastic stools and talk about study, work and the city: the parts of Hanoi that rarely make it into an itinerary.</p>
+      </div>
+    </article>
+    <article class="rt">
+      <img src="assets/egg-coffee-in-hanoi.jpg" alt="Egg coffee in Hanoi" loading="lazy" width="1080" height="1920">
+      <div>
+        <h3>Old Quarter: food and culture</h3>
+        <dl class="kv"><dt>Length</dt><dd>2.5–3 hours</dd><dt>Where</dt><dd>The 36 streets, traditional food stalls, a market and small cultural spaces</dd><dt>Languages</dt><dd>English, Korean, Chinese or Japanese</dd><dt>Guests</dt><dd>1–4 per walk</dd><dt>Fee</dt><dd>300,000–450,000 VND per group</dd></dl>
+        <span class="lab">A sample morning</span>
+        <ul class="itin">
+          <li><b>08:30</b><span>Alley coffee and Old Quarter stories. Meet your companion in a café tucked into an alley, try egg coffee and hear how the quarter began.</span></li>
+          <li><b>09:30</b><span>Market and street food. Walk a neighbourhood wet market, taste bún chả or bánh cuốn where locals eat and learn a few Vietnamese phrases.</span></li>
+          <li><b>10:45</b><span>A small temple among the houses, and an easy talk about daily life, culture and habits in Vietnam.</span></li>
+        </ul>
+        <p class="fine">No fixed schedule: the route and the pace change to suit you.</p>
+      </div>
+    </article>
+    <p class="cp"><b>Coming later:</b> craft villages and other parts of Hanoi, once the first walks have been reviewed by guests and students.</p>
+  </div>
+</section>
+
+<section class="sec" id="find" aria-labelledby="h-find">
+  <div class="find">
+    <span class="lab">Find your companion</span>
+    <h2 id="h-find" style="max-width:none">Choose who walks with you</h2>
+    <p class="cp" style="margin-top:16px">Filter by language, route and day, look at each student's profile, then pick a companion and send your request. It should take under two minutes.</p>
+    <div class="filters">
+      <div><span class="lab" style="margin:0">Language</span><div class="chips" data-f="lang"><button class="chip" type="button" data-v="" aria-pressed="true">Any</button><button class="chip" type="button" data-v="English" aria-pressed="false">English</button><button class="chip" type="button" data-v="Korean" aria-pressed="false">Korean</button><button class="chip" type="button" data-v="Chinese" aria-pressed="false">Chinese</button><button class="chip" type="button" data-v="Japanese" aria-pressed="false">Japanese</button></div></div>
+      <div><span class="lab" style="margin:0">Route</span><div class="chips" data-f="route"><button class="chip" type="button" data-v="" aria-pressed="true">Any</button><button class="chip" type="button" data-v="cg" aria-pressed="false">Cầu Giấy</button><button class="chip" type="button" data-v="oq" aria-pressed="false">Old Quarter</button></div></div>
+      <div><span class="lab" style="margin:0">Free on</span><div class="chips" data-f="day"><button class="chip" type="button" data-v="" aria-pressed="true">Any day</button><button class="chip" type="button" data-v="wk" aria-pressed="false">Weekday evenings</button><button class="chip" type="button" data-v="sat" aria-pressed="false">Saturday</button><button class="chip" type="button" data-v="sun" aria-pressed="false">Sunday</button></div></div>
+    </div>
+    <div class="fgrid">
+      <div>
+        <div class="plist" id="plist" aria-live="polite"></div>
+        <p class="fine" style="margin-top:16px">These are sample profiles to show how the page works. The first real companions are announced when the site launches, 1–7 December 2026, after selection and training.</p>
+      </div>
+      <form class="book" id="book" novalidate>
+        <h3 id="bTitle">Any companion</h3>
+        <p class="fine" id="bSub">We match you with a student who speaks your language.</p>
+        <div class="bf">
+          <label class="full"><span>Route</span><select id="fRoute"></select></label>
+          <label><span>Language</span><select id="fLang"></select></label>
+          <label><span>Guests</span><select id="fN"><option>1</option><option selected>2</option><option>3</option><option>4</option></select></label>
+          <label><span>Date</span><input type="date" id="fDate" required></label>
+          <label><span>Start</span><select id="fTime"><option value="08:30">Morning, 08:30</option><option value="14:00">Afternoon, 14:00</option><option value="17:30">Evening, 17:30</option></select></label>
+          <label><span>Your name</span><input id="fName" autocomplete="name" required></label>
+          <label><span>Email</span><input id="fMail" type="email" autocomplete="email" required></label>
+          <label class="full"><span>Anything we should know</span><textarea id="fNote" rows="2"></textarea></label>
+          <div class="sum"><dl class="kv"><dt>Walk</dt><dd id="sWalk"></dd><dt>Length</dt><dd>2.5–3 hours</dd><dt>Fee</dt><dd id="sFee"></dd><dt>Extras</dt><dd>Food, drinks and tickets paid on the spot</dd></dl></div>
+          <button class="cta" type="submit">Send my request</button>
+          <p class="fine full" id="bMsg">Nothing to pay now. The button opens a ready-written email to culturalcompanion@gmail.com; we reply within 24 hours to confirm the meeting point, time and fee.</p>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="how" aria-labelledby="h-how">
+  <div class="hd2"><span class="lab">How it works</span><h2 id="h-how">From application to walk, in eight steps</h2></div>
+  <div class="steps">
+    <div class="step"><h3>Students apply</h3><p>ULIS students fill in an online form: name, major, languages and level, experience and free times.</p></div>
+    <div class="step"><h3>We select</h3><p>From about 40 applications we choose 25–30 students for language, communication, attitude and reliability.</p></div>
+    <div class="step"><h3>We train</h3><p>Talking with travellers, presenting local culture, planning a walk, handling problems and staying safe.</p></div>
+    <div class="step"><h3>You look around</h3><p>On this page you see profiles, languages, routes, length and the expected fee, and choose what suits you.</p></div>
+    <div class="step"><h3>You send a request</h3><p>Route, guests, date and time, language and anything special, in one form.</p></div>
+    <div class="step"><h3>We confirm</h3><p>We check the student's schedule, agree time, meeting point, plan and fee with both sides, then share contacts.</p></div>
+    <div class="step"><h3>You walk</h3><p>Meet at the agreed spot and explore. The project team stays reachable throughout.</p></div>
+    <div class="step"><h3>You tell us</h3><p>After the walk you are invited to leave honest feedback, which we use to improve the next one.</p></div>
+  </div>
+</section>
+
+<section class="sec" id="prices" aria-labelledby="h-prices">
+  <div class="hd2"><span class="lab">Prices and rules</span><h2 id="h-prices">What it costs, and how it runs</h2></div>
+  <div>
+    <img class="wide-img" src="assets/vietnam-hanoi-life-on-the-streets-of.jpg" alt="Everyday life on a Hanoi street" loading="lazy" width="1920" height="1440">
+    <dl class="kv">
+      <dt>Fee</dt><dd>300,000–450,000 VND per walk, for the whole group</dd>
+      <dt>Per person</dt><dd>About 75,000–112,500 VND in a group of four</dd>
+      <dt>Group</dt><dd>1–4 guests, one student companion</dd>
+      <dt>Length</dt><dd>2.5–3 hours</dd>
+      <dt>Not included</dt><dd>Food, drinks, entry tickets and transport, paid on the spot</dd>
+      <dt>Payment</dt><dd>Per walk, at a fee agreed before we confirm; online payment later</dd>
+      <dt>Who gets it</dt><dd>80% to the student, 20% to coordinating and running the project</dd>
+      <dt>Cancelling</dt><dd>Tell us at least 24 hours before</dd>
+      <dt>If your companion can't come</dt><dd>Another student with the same language, another date, or a refund of anything paid</dd>
+      <dt>Problems on the day</dt><dd>A named person on the team handles them; in an emergency, call the emergency services first</dd>
+    </dl>
+    <p class="fine">Prices are proposals for the trial period and may change after it.</p>
+  </div>
+</section>
+
+<section class="sec" id="join" aria-labelledby="h-join">
+  <div class="hd2"><span class="lab">For ULIS students</span><h2 id="h-join">Become a companion</h2></div>
+  <div>
+    <p class="cp">Use your language with real people, show visitors the Hanoi you know, and earn from it.</p>
+    <dl class="kv">
+      <dt>Languages</dt><dd>English, Korean, Chinese or Japanese</dd>
+      <dt>Time</dt><dd>2.5–3 hours a walk, at times you choose around classes</dd>
+      <dt>Pay</dt><dd>80% of the fee for each walk you complete</dd>
+      <dt>Training</dt><dd>Before your first walk, with a completion certificate from the project</dd>
+      <dt>First intake</dt><dd>15–22 November 2026</dd>
+      <dt>Second intake</dt><dd>8–14 December 2026, for languages and times still missing</dd>
+    </dl>
+    <p class="fine" style="margin-bottom:24px">The certificate records our internal training. It is not a tour-guide card and does not replace the conditions of Vietnam's Law on Tourism.</p>
+    <a class="cta" href="mailto:culturalcompanion@gmail.com?subject=Companion%20application&body=Name%3A%0AMajor%20and%20year%3A%0ALanguages%20and%20level%3A%0AFree%20times%3A%0AExperience%20talking%20with%20travellers%3A%0A">Apply by email</a>
+  </div>
+</section>
+
+<section class="sec" id="plan" aria-labelledby="h-plan">
+  <div class="hd2"><span class="lab">Goals and timeline</span><h2 id="h-plan">What we aim for</h2></div>
+  <div>
+    <dl class="kv">
+      <dt>Companions</dt><dd>25–30 students</dd>
+      <dt>Walks</dt><dd>70 a year, about 6 a month, once the network is running</dd>
+      <dt>Finding a companion</dt><dd>Under 2 minutes on this page</dd>
+      <dt>Group size</dt><dd>At most 4 guests per student</dd>
+    </dl>
+    <p class="fine" style="margin-bottom:28px">These are targets for the project, not results already reached.</p>
+    <dl class="tl">
+      <dt>15–22.11.2026</dt><dd>First call for companions</dd>
+      <dt>1–7.12.2026</dt><dd>Full website launch with companion profiles</dd>
+      <dt>8–14.12.2026</dt><dd>Second call for companions</dd>
+      <dt>15–22.12.2026</dt><dd>First walks offered to international travellers</dd>
+      <dt>23–27.12.2026</dt><dd>Feedback from the first guests, and changes to the site</dd>
+      <dt>28–31.12.2026</dt><dd>Results and thanks</dd>
+    </dl>
+  </div>
+</section>
+
+<section class="sec faq" id="faq" aria-labelledby="h-faq">
+  <div class="hd2"><span class="lab">Questions</span><h2 id="h-faq">Good to know</h2></div>
+  <div>
+    <details open><summary>Is my companion a licensed tour guide?</summary><p class="cp">No. Companions are students who walk with you for cultural exchange and help you get around. This is not a commercial, professional guiding service. We work within Vietnam's Law on Tourism No. 09/2017/QH14 and will review the legal scope before growing.</p></details>
+    <details><summary>Is this run by the university?</summary><p class="cp">No. It is a student learning project by Group 114 at ULIS, VNU Hanoi. It does not use the university's logo or speak for it.</p></details>
+    <details><summary>How fast will you reply?</summary><p class="cp">Within 24 hours. We match you with a student who speaks your language, then confirm the meeting point, time and fee.</p></details>
+    <details><summary>Can we change the route?</summary><p class="cp">Yes. There is no rigid schedule: tell us what you like and your companion adjusts the route and the pace.</p></details>
+    <details><summary>What about safety?</summary><p class="cp">Meeting point, time, route and group size are agreed in advance, students are trained in handling problems, and a named team member is reachable for every walk.</p></details>
+    <details><summary>How are my details and photos used?</summary><p class="cp">Only to arrange your walk, and only the project team can see them. We never share them with third parties, and we publish photos, videos or comments only with your permission.</p></details>
+  </div>
+</section>
+
+<footer class="foot" aria-labelledby="h-foot">
+  <div class="hd2"><span class="lab">Contact</span><h2 id="h-foot" style="font:700 clamp(30px,3.2vw,48px)/1.05 Arvo,serif;margin:0;text-transform:none">Local footprints, global connections</h2></div>
+  <div>
+    <dl class="kv">
+      <dt>Email</dt><dd><a href="mailto:culturalcompanion@gmail.com" style="color:inherit;text-transform:none">culturalcompanion@gmail.com</a></dd>
+      <dt>Where</dt><dd>Cầu Giấy, Hanoi</dd>
+      <dt>Team</dt><dd style="text-transform:none;font-weight:500">Group 114: Đào Anh Thư, Đặng Anh Thư, Lại Minh Thư, Lê Anh Thư, Lê Minh Thư (lead), Lê Ngọc Anh Thư, Nguyễn Anh Thư</dd>
+      <dt>Follow</dt><dd style="text-transform:none">#CulturalCompanion #LocalFootprintsGlobalConnections #HanoiHiddenAlleys</dd>
+    </dl>
+    <p class="fine">Photos, all via Wikimedia Commons unless noted: “Bridge Illuminated at Night, Hoan Kiem Lake” by Adam Jones (CC BY-SA 2.0); “Streets of central Hanoi 2” and “Life on the streets of Hanoi 2” by Vyacheslav Argenberg (CC BY 4.0); “Egg coffee in Hanoi” by Fabrizio Berloco (CC BY-SA 4.0); “Lime vendor bike” via rawpixel (CC0); “Bun-cha-hanoi” by Valentin Orange (CC BY-SA 4.0); “Banh cuon nhan thit” by Mai Truong (CC BY-SA 3.0); “Hanoi Temple of Literature” by Chuoibk (CC BY-SA 3.0); “Hanoi coffee shop” by Tri Nguyen via Flickr (CC BY 2.0); “Highnoon of Mme Thủy Iced Tea” by TungBeng.G586 (CC BY-SA 4.0); “Street Food vendors Soft crab Hanoi” by Célestine M.C. Leroy (CC BY-SA 2.0); “Hanoi Train Street (20250208)” by AnAwesomGuy (CC BY-SA 4.0); “A night market in Hanoi's Old Quarter” by thalling55 (CC BY 2.0); “Bat Trang pottery and ceramics village” by Vuong Tri Binh (CC BY-SA 4.0). These show Hanoi, not the project's own walks.</p>
+  </div>
+  <p class="big" aria-hidden="true">Cultural Companion</p>
+</footer>
+</main>
+<p id="fb">These prints need WebGL2. Please open the page in a current browser.</p>
+<script>
+(function main(){
+'use strict';
+const $=s=>document.querySelector(s);
+const cv=$('#c'),numsEl=$('#nums'),projEl=$('#proj'),colEl=projEl.querySelector('.col'),thumbsEl=$('#thumbs'),
+  capEl=$('#cap'),cntEl=$('#cnt'),ttlEl=$('#ttl'),bTheme=$('#bTheme'),bFront=$('#bFront'),bLoad=$('#bLoad'),
+  backEl=$('#back'),metaTC=document.querySelector('meta[name=theme-color]');
+const gl=cv.getContext('webgl2',{antialias:true,alpha:false,depth:true,stencil:false,premultipliedAlpha:false});
+if(!gl){$('#fb').style.display='flex';cv.style.display='none';return}
+cv.addEventListener('webglcontextlost',e=>e.preventDefault());
+cv.addEventListener('webglcontextrestored',()=>location.reload());
+
+/* ---------- helpers ---------- */
+const RMQ=matchMedia('(prefers-reduced-motion: reduce)');
+let reduced=RMQ.matches;
+RMQ.addEventListener&&RMQ.addEventListener('change',e=>reduced=e.matches);
+const T=()=>performance.now()/1000;
+const clamp=(x,a=0,b=1)=>x<a?a:x>b?b:x;
+const sstep=t=>{t=clamp(t);return t*t*(3-2*t)};
+const mix=(a,b,t)=>a+(b-a)*t;
+const approach=(x,g,r,dt)=>x+(g-x)*(1-Math.exp(-r*dt));
+const pad=i=>String(i).padStart(2,'0');
+const DEG=Math.PI/180;
+function bez(x1,y1,x2,y2){
+  const cx=3*x1,bx=3*(x2-x1)-cx,ax=1-cx-bx,cy=3*y1,by=3*(y2-y1)-cy,ay=1-cy-by;
+  const X=u=>((ax*u+bx)*u+cx)*u,Y=u=>((ay*u+by)*u+cy)*u,dX=u=>(3*ax*u+2*bx)*u+cx;
+  return t=>{
+    if(t<=0)return 0;if(t>=1)return 1;
+    let u=t;
+    for(let i=0;i<8;i++){const e=X(u)-t,d=dX(u);if(Math.abs(e)<1e-7||Math.abs(d)<1e-6)break;u-=e/d}
+    if(!(u>=0&&u<=1)||Math.abs(X(u)-t)>1e-5){let lo=0,hi=1;u=t;for(let i=0;i<40;i++){if(X(u)<t)lo=u;else hi=u;u=(lo+hi)/2}}
+    return Y(u);
+  };
+}
+const E={step:bez(.45,0,.12,1),open:bez(.25,1,.5,1),roll:bez(.86,0,.07,1),close:bez(.65,.04,.4,1),soak:bez(.22,.24,.6,.84)};
+const dur=d=>reduced?.01:d, del=d=>reduced?0:d;
+const tween=(from,to,delay,d,ease)=>({from,to,start:T()+del(delay),d:dur(d),ease});
+const tv=(w,now)=>w.from+(w.to-w.from)*w.ease(clamp((now-w.start)/w.d));
+const hex=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255);
+
+/* ---------- data ---------- */
+const A='assets/',MAIL='culturalcompanion@gmail.com';
+const OQ='Old Quarter food and culture',CG='Cầu Giấy alleys: student life',FEE='300,000–450,000 VND per group';
+// title, photo, w, h, gap (in the 1440x900 frame), keepX, keepY, placeholder, paper border, facts, note lines, photo credit
+const TABLE=[
+['About us','bridge-illuminated-at-night-hoan-kiem-lake.jpg',197,378,96,.5,.5,'#1f2a3a',0,
+ [['Project','Cultural Companion'],['Team','Group 114, ULIS students'],['Base','Cầu Giấy, Hanoi'],['Status','Student project, not a university service']],
+ ['Local footprints, global connections.','Language students who walk you through','the Hanoi that tour itineraries skip.'],
+ ['“Bridge Illuminated at Night, Hoan Kiem Lake” by Adam Jones','https://commons.wikimedia.org/w/index.php?curid=80522449','CC BY-SA 2.0']],
+['Old streets','vietnam-hanoi-streets-of-central-hanoi-2.jpg',293,438,62,.5,.5,'#3a3a34',0,
+ [['Route',OQ],['Length','2.5–3 hours'],['Guests','1–4 per walk'],['Fee',FEE]],
+ ['The 36 streets of the Old Quarter, each','once named for the trade it sold,','walked slowly, with a story at each corner.'],
+ ['“Streets of central Hanoi 2” by Vyacheslav Argenberg','https://commons.wikimedia.org/w/index.php?curid=85840495','CC BY 4.0']],
+['Alley coffee','egg-coffee-in-hanoi.jpg',222,333,16,.5,.55,'#2a221d',0,
+ [['Route',OQ],['Starts','08:30'],['Stop','Egg coffee in a hidden café'],['Languages','English, Korean, Chinese, Japanese']],
+ ['Meet your student companion at a café','tucked inside a small alley, try egg','coffee and hear how the quarter began.'],
+ ['“Egg coffee in Hanoi” by Fabrizio Berloco','https://commons.wikimedia.org/w/index.php?curid=68133859','CC BY-SA 4.0']],
+['Market stalls','lime-vendor-bike.webp',216,374,30,.5,.5,'#3d4a2c',1,
+ [['Route',OQ],['Around','09:30'],['Stop','A neighbourhood wet market'],['Learn','A few Vietnamese phrases']],
+ ['Walk past the morning stalls of greens,','fruit and fish, and learn to ask','Bao nhiêu tiền? How much is it?'],
+ ['“Lime vendor bike”, via rawpixel','https://www.rawpixel.com/image/6035050/photo-image-public-domain-fruit-woman','CC0']],
+['Bún chả','bun-cha-hanoi.jpg',233,370,74,.5,.5,'#4a2a22',0,
+ [['Route',OQ],['Around','10:00'],['Stop','Bún chả where locals eat'],['Food','Paid at the stall']],
+ ['Grilled pork, rice noodles and herbs at a','family spot, with the story of the dish','and how the street eats together.'],
+ ['“Bun-cha-hanoi” by Valentin Orange','https://commons.wikimedia.org/w/index.php?curid=89254951','CC BY-SA 4.0']],
+['Bánh cuốn','banh-cuon-nhan-thit.jpg',217,404,48,.5,.5,'#3a3326',0,
+ [['Route',OQ],['Around','10:00, instead of bún chả'],['Stop','Steamed rice rolls'],['Food','Paid at the stall']],
+ ['Thin rice sheets steamed and rolled in','front of you, one of the breakfasts','the city has eaten for generations.'],
+ ['“Banh cuon nhan thit” by Mai Truong','https://commons.wikimedia.org/w/index.php?curid=16214880','CC BY-SA 3.0']],
+['Temple visit','hanoi-temple-of-literature.jpg',384,400,48,.5,.5,'#3b3028',0,
+ [['Route',OQ],['Around','10:45'],['Stop','A temple among the houses'],['Talk','Daily life and local habits']],
+ ['Visit a small temple hidden inside a','residential area and talk freely about','life, culture and habits in Vietnam.'],
+ ['“Hanoi Temple of Literature” by Chuoibk','https://commons.wikimedia.org/w/index.php?curid=3651234','CC BY-SA 3.0']],
+['Student café','hanoi-coffee-shop.jpg',336,360,48,.5,.5,'#2e2a27',0,
+ [['Route',CG],['Length','2.5–3 hours'],['Stop','A café students revise in'],['Guests','1–4 per walk']],
+ ['Start where language students meet after','class, in the alleys of Cầu Giấy, far','from the usual tourist map.'],
+ ['“Hanoi coffee shop” by Tri Nguyen','https://www.flickr.com/photos/47615229@N06/8126801028','CC BY 2.0']],
+['Iced tea','highnoon-of-mme-thuy-iced-tea-23.jpg',376,432,48,.5,.5,'#4a4a3e',0,
+ [['Route',CG],['Stop','Trà đá on plastic stools'],['Talk','Study, work and the city'],['Fee',FEE]],
+ ['Sit on the pavement with iced tea, the','way students do between classes, and','ask anything you want about Hanoi.'],
+ ['“Highnoon of Mme Thủy Iced Tea” by TungBeng.G586','https://commons.wikimedia.org/w/index.php?curid=179842738','CC BY-SA 4.0']],
+['Street snacks','street-food-vendors-soft-crab-hanoi-vietnam.jpg',344,384,48,.5,.5,'#3a2f2a',0,
+ [['Route',CG],['Stop','Local stalls and markets'],['Food','Paid at the stall'],['Guests','1–4 per walk']],
+ ['Taste the cheap, good food students','live on, from stalls the neighbours','have trusted for years.'],
+ ['“Street Food vendors Soft crab Hanoi” by Célestine M.C. Leroy','https://commons.wikimedia.org/w/index.php?curid=112950428','CC BY-SA 2.0']],
+['Companions','hanoi-train-street-20250208.jpg',392,416,48,.5,.5,'#3a3a3a',1,
+ [['Languages','English, Korean, Chinese, Japanese'],['Chosen','25–30 from about 40 applicants'],['Training','Before the first walk'],['Role','Companion, not a licensed guide']],
+ ['Language students chosen and trained','by the project. Training is internal and','is not a tour-guide licence.'],
+ ['“Hanoi Train Street (20250208)” by AnAwesomGuy','https://commons.wikimedia.org/w/index.php?curid=193193439','CC BY-SA 4.0']],
+['How to book','vietnam-hanoi-life-on-the-streets-of.jpg',328,372,48,.5,.5,'#383630',0,
+ [['First','Look at routes and profiles'],['Then','Pick a route, date and time'],['Send','Book a walk, top right'],['Reply','Within 24 hours']],
+ ['Tell us the date, group size and language,','and we match you with a student who','speaks it and confirm where to meet.'],
+ ['“Life on the streets of Hanoi 2” by Vyacheslav Argenberg','https://commons.wikimedia.org/w/index.php?curid=85840493','CC BY 4.0']],
+['The price','a-night-market-in-hanoi-s-old.jpg',368,420,48,.5,.5,'#2b2622',0,
+ [['Fee','300,000–450,000 VND'],['For','The whole group, 1–4 guests'],['Extras','Food, tickets, transport'],['Cancel','24 hours before']],
+ ['Agreed before we confirm, paid per walk.','80% goes to your student companion,','20% to running the project.'],
+ ['“A night market in Hanoi’s Old Quarter” by thalling55','https://commons.wikimedia.org/w/index.php?curid=142952318','CC BY 2.0']],
+['Craft villages','bat-trang-pottery-and-ceramics-village-in.jpg',373,392,48,.5,.5,'#4a3a2a',0,
+ [['Status','Coming later'],['When','After feedback from the first walks'],['Open now','Cầu Giấy and the Old Quarter'],['Length','2.5–3 hours']],
+ ['After the first walks, the team plans','to add craft villages and other','corners of Hanoi to the ring.'],
+ ['“Bat Trang pottery and ceramics village” by Vuong Tri Binh','https://commons.wikimedia.org/w/index.php?curid=63502756','CC BY-SA 4.0']]];
+const THEMES={light:{page:'#fcf7fc',ink:'#4a1448',muted:'#8a6689',dot:'#dccedc'},dark:{page:'#4a1448',ink:'#fcf7fc',muted:'#a78aa6',dot:'#714670'}};
+for(const k in THEMES)for(const c of ['page','ink','muted','dot'])THEMES[k][c+'V']=hex(THEMES[k][c]);
+
+/* ---------- GL setup ---------- */
+gl.frontFace(gl.CW);
+const aniso=gl.getExtension('EXT_texture_filter_anisotropic');
+const maxAniso=aniso?Math.min(8,gl.getParameter(aniso.MAX_TEXTURE_MAX_ANISOTROPY_EXT)):0;
+function makeTex(src){
+  const t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);
+  gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,false);gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,false);
+  if(src instanceof Uint8Array)gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,1,1,0,gl.RGBA,gl.UNSIGNED_BYTE,src);
+  else gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,src);
+  gl.generateMipmap(gl.TEXTURE_2D);
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
+  if(maxAniso)gl.texParameterf(gl.TEXTURE_2D,aniso.TEXTURE_MAX_ANISOTROPY_EXT,maxAniso);
+  return t;
+}
+const THEME_GLSL=`
+uniform vec3 uPageA,uPageB,uInkA,uInkB,uDotA,uDotB;
+uniform vec4 uDrop;   // cx, cy (css px), max radius, eased progress
+uniform vec3 uScr;    // buffer height, dpr, drop time
+float themeT(){
+  if(uDrop.z<=0.)return 0.;
+  vec2 p=vec2(gl_FragCoord.x,uScr.x-gl_FragCoord.y)/uScr.y-uDrop.xy;
+  float r=uDrop.w*uDrop.z*(1.+.05*(1.-uDrop.w)*sin(3.*atan(p.y,p.x)+uScr.z*1.4));
+  return clamp((r-length(p))*.5+.5,0.,1.);
+}`;
+const CURVE_GLSL=`
+uniform float uK,uR;
+vec3 curve(float x,out vec3 n){
+  if(uK<1e-6){n=vec3(0,0,1);return vec3(x,0,uR);}
+  float a=uK*x,s=sin(a*.5);n=vec3(sin(a),0,cos(a));
+  return vec3(sin(a)/uK,0,uR-2.*s*s/uK);
+}`;
+function program(vs,fs){
+  const p=gl.createProgram();
+  for(const [type,src] of [[gl.VERTEX_SHADER,vs],[gl.FRAGMENT_SHADER,fs]]){
+    const s=gl.createShader(type);gl.shaderSource(s,src);gl.compileShader(s);
+    if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))console.error(gl.getShaderInfoLog(s));
+    gl.attachShader(p,s);
+  }
+  gl.linkProgram(p);
+  if(!gl.getProgramParameter(p,gl.LINK_STATUS))console.error(gl.getProgramInfoLog(p));
+  const u={},cnt=gl.getProgramParameter(p,gl.ACTIVE_UNIFORMS);
+  for(let i=0;i<cnt;i++){const a=gl.getActiveUniform(p,i);u[a.name]=gl.getUniformLocation(p,a.name)}
+  return {p,u};
+}
+const H='#version 300 es\nprecision highp float;\n';
+const bgProg=program(H+`void main(){vec2 p=vec2((gl_VertexID<<1)&2,gl_VertexID&2);gl_Position=vec4(p*2.-1.,0,1);}`,
+  H+THEME_GLSL+`out vec4 o;void main(){o=vec4(mix(uPageA,uPageB,themeT()),1);}`);
+const printProg=program(H+CURVE_GLSL+`
+layout(location=0) in vec2 aUV;
+uniform mat4 uVP;uniform float uCx,uW,uH,uSway,uFlare,uHem;
+out vec2 vUV;out vec3 vN;
+vec3 P(vec2 q,out vec3 n){
+  float l=pow(max(q.y,0.),1.7);
+  vec3 p=curve(uCx+(q.x-.5)*uW+uSway*l,n);
+  p+=n*uFlare*l;p.y=-uH*q.y+uHem*q.y*q.y;return p;
+}
+void main(){
+  vec3 n,m;vec3 p=P(aUV,n);
+  vec3 N=normalize(cross(P(aUV+vec2(0,.01),m)-p,P(aUV+vec2(.01,0),m)-p));
+  if(dot(N,n)<0.)N=-N;
+  vN=N;vUV=aUV;gl_Position=uVP*vec4(p,1);
+}`,H+THEME_GLSL+`
+in vec2 vUV;in vec3 vN;
+uniform sampler2D uTex,uTex2;
+uniform vec4 uCrop,uCrop2,uInset,uSoakA,uSoakB;
+uniform float uBorder,uRoll,uAspect;
+out vec4 o;
+vec3 tap(sampler2D t,vec2 uv,vec2 dx,vec2 dy,float sp){
+  if(sp<=1.001)return textureGrad(t,uv,dx,dy).rgb;
+  vec3 c=vec3(0);float g=1.+.42*(sp-1.);
+  for(int i=0;i<10;i++){
+    float fi=float(i),r=sqrt((fi+.5)/10.)*.62*(sp-1.),a=fi*2.39996;
+    c+=textureGrad(t,uv+cos(a)*r*dx+sin(a)*r*dy,dx*g,dy*g).rgb;
+  }
+  return c*.1;
+}
+void main(){
+  if(vUV.y>1.-uRoll)discard;
+  vec2 span=1.-uInset.xy-uInset.zw;
+  vec2 q=(vUV-uInset.xy)/span;
+  vec2 dq=fwidth(q),qdx=dFdx(q),qdy=dFdy(q);
+  vec2 qs=q;float wet=0.,oldS=0.;
+  if(uSoakB.x>.5){
+    vec2 f=vec2(vUV.x*uAspect,vUV.y),dv=f-uSoakA.xy;float dist=length(dv);
+    float d=dist-uSoakA.z-uSoakA.w*sin(3.*atan(dv.y,dv.x)+uSoakB.z*.7);
+    wet=1.-smoothstep(0.,d>0.?.5:.34,abs(d));wet=wet*wet*uSoakB.y;
+    f-=dv/max(dist,1e-4)*wet*.02;
+    qs=(vec2(f.x/uAspect,f.y)-uInset.xy)/span;
+    oldS=smoothstep(-.26,.26,d);
+  }
+  float sp=1.+(exp2(3.7*wet)-1.)*uSoakB.w/600.;
+  vec2 c=clamp(qs,0.,1.);
+  vec3 col=tap(uTex,uCrop.xy+c*uCrop.zw,qdx*uCrop.zw,qdy*uCrop.zw,sp);
+  if(oldS>0.)col=mix(col,tap(uTex2,uCrop2.xy+c*uCrop2.zw,qdx*uCrop2.zw,qdy*uCrop2.zw,sp),oldS);
+  if(uBorder>.5){vec2 m=smoothstep(vec2(0),dq,q)*smoothstep(vec2(0),dq,1.-q);col=mix(vec3(.961,.949,.965),col,m.x*m.y);}
+  if(gl_FrontFacing){col*=.9+.12*dot(normalize(vN),normalize(vec3(-.45,.35,.82)));}
+  else{vec3 pg=mix(uPageA,uPageB,themeT());float g=smoothstep(.35,.9,pg.g);col=mix(col,pg,mix(.22,.7,g))+(1.-g)*.09;}
+  o=vec4(col,1);
+}`);
+// dots and marker share one program; uMode 0 dot, 1 dot redrawn inside marker, 2 marker ink, 3 marker page
+const railProg=program(H+CURVE_GLSL+`
+layout(location=0) in vec2 aC;layout(location=1) in vec3 aI;
+uniform mat4 uVP;uniform float uSize,uYc,uPush;
+out float vMix;out vec2 vL;
+void main(){
+  vec2 l=aC*uSize;float x=aI.x+l.x+aI.y*(l.y/uSize+.5);vec3 n;
+  vec3 p=curve(x,n);p+=n*uPush;p.y=uYc+l.y;
+  vMix=aI.z;vL=vec2(x,l.y);gl_Position=uVP*vec4(p,1);
+}`,H+THEME_GLSL+`
+in float vMix;in vec2 vL;uniform float uMode,uHalf;out vec4 o;
+void main(){
+  float t=themeT();vec3 pg=mix(uPageA,uPageB,t);
+  if(uMode>2.5){o=vec4(pg,1);return;}
+  if(uMode>1.5){o=vec4(mix(uInkA,uInkB,t),1);return;}
+  if(uMode>.5){if(abs(vL.x)>uHalf||abs(vL.y)>uHalf)discard;o=vec4(pg,1);return;}
+  o=vec4(mix(mix(uDotA,uDotB,t),pg,vMix),1);
+}`);
+
+const emptyVAO=gl.createVertexArray();
+// print mesh, 12 x 14 cells, clockwise from the outside
+const COLS=12,ROWS=14,meshUV=[],meshIdx=[];
+for(let r=0;r<=ROWS;r++)for(let c=0;c<=COLS;c++)meshUV.push(c/COLS,r/ROWS);
+for(let r=0;r<ROWS;r++)for(let c=0;c<COLS;c++){const i=r*(COLS+1)+c;meshIdx.push(i,i+1,i+COLS+1,i+1,i+COLS+2,i+COLS+1)}
+const meshVAO=gl.createVertexArray();gl.bindVertexArray(meshVAO);
+gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(meshUV),gl.STATIC_DRAW);
+gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,2,gl.FLOAT,false,0,0);
+gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,new Uint16Array(meshIdx),gl.STATIC_DRAW);
+const deca=[];for(let k=0;k<10;k++){const a=k/10*2*Math.PI,b=(k+1)/10*2*Math.PI;deca.push(0,0,Math.cos(a)*.5,Math.sin(a)*.5,Math.cos(b)*.5,Math.sin(b)*.5)}
+const dotVAO=gl.createVertexArray();gl.bindVertexArray(dotVAO);
+gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(deca),gl.STATIC_DRAW);
+gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,2,gl.FLOAT,false,0,0);
+const dotInst=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,dotInst);
+gl.enableVertexAttribArray(1);gl.vertexAttribPointer(1,3,gl.FLOAT,false,0,0);gl.vertexAttribDivisor(1,1);
+const sqVAO=gl.createVertexArray();gl.bindVertexArray(sqVAO);
+gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-.5,-.5,.5,-.5,-.5,.5,.5,-.5,.5,.5,-.5,.5]),gl.STATIC_DRAW);
+gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,2,gl.FLOAT,false,0,0);
+gl.disableVertexAttribArray(1);gl.vertexAttrib3f(1,0,0,0);
+gl.bindVertexArray(null);
+
+/* ---------- state ---------- */
+let W=0,Hh=0,tier='wide',S=1,H0=504,U=1,R=794,C=4989,D=1679,n=0;
+let cen=[],dotS=[],dotData=new Float32Array(0);
+let tw=72,th=54,tg=12,uiRects=[],numW=18,numH=16;
+let prints=[],photos=[];
+const turn={x:2,v:0,g:2,target:2};let glides=[],lastWheel=0,wheelIgnore=0;
+let tilt=0;
+const cam={p:{x:0,v:0,g:0},l:{x:0,v:0,g:0},d:{x:0,v:0,g:0}};
+let Xp=null,Xpp=null;const ripple={x:0,v:0},rHist=new Float32Array(256);let rHi=0,lastDt=1/120;
+let state='closed',openIdx=-1,tOpen=0,pTw=null,veilFloor=0,veilGoal=0,v1=0,veil=0,box=null,capShowAt=0;
+let soak=null,wanted=0,hoverTimer=0;
+let theme='light',drop=null;
+let ptr=null;
+let flat=0,curK=1/R,curX=0,curPos=2;
+
+function buildPrints(){
+  photos=TABLE.map(r=>{const c=hex(r[7]);return{tex:makeTex(new Uint8Array([c[0]*255,c[1]*255,c[2]*255,255])),aspect:2/3,kx:r[5],ky:r[6],url:A+r[1],credit:r[11]}});
+  prints=TABLE.map(r=>({title:r[0],w0:r[2],h0:r[3],gap0:r[4],border:r[8],facts:r[9],note:r[10]}));
+  initPrints();
+}
+function initPrints(){
+  n=prints.length;
+  prints.forEach((p,i)=>Object.assign(p,{photo:i,disp:i,s:0,sv:0,f:0,fv:0,ds:0,df:0,hem:0,rollTw:null,roll:0,rank:0,hid:0,poly:null,xr:0,ang:0,er:0}));
+  numsEl.textContent='';
+  prints.forEach((p,i)=>{const s=document.createElement('span');s.textContent=pad(i+1);numsEl.appendChild(s);p.num=s});
+}
+
+/* ---------- ring geometry ---------- */
+const wrapC=x=>x-C*Math.floor(x/C+.5);
+function posToPx(p){const i=Math.floor(p),f=p-i,k=Math.floor(i/n),j=i-k*n;const a=cen[j]+k*C,b=(j+1<n?cen[j+1]:cen[0]+C)+k*C;return a+(b-a)*f}
+function pxToPos(x){const k=Math.floor((x-cen[0])/C),r=x-k*C;let j=n-1;for(let q=0;q<n-1;q++)if(r<cen[q+1]){j=q;break}const a=cen[j],b=j+1<n?cen[j+1]:cen[0]+C;return k*n+j+(r-a)/(b-a)}
+const glideOff=t=>{let o=0;for(const g of glides)o+=g.amt*E.step(clamp((t-g.start)/g.d));return o};
+const dispPos=t=>turn.x+glideOff(t);
+function foldGlides(t){for(const g of glides){const o=g.amt*E.step(clamp((t-g.start)/g.d));turn.x+=o;turn.g+=o;turn.target+=o}glides=[]}
+function addGlide(amt,d){glides.push({amt,start:T(),d:dur(d)})}
+const frontIdx=()=>((Math.round(curPos)%n)+n)%n;
+
+function layout(){
+  W=innerWidth;Hh=innerHeight;
+  const dpr=Math.min(devicePixelRatio||1,2);
+  cv.width=Math.round(W*dpr);cv.height=Math.round(Hh*dpr);
+  tier=W/Hh<=1.05?'tall':(Hh<=520||W<=860)?'short':'wide';
+  S=tier==='tall'?Math.min(.46*Hh/504,W/430):Math.min(W/1180,Math.min(.56*Hh,Math.max(560,.315*W))/504);
+  H0=504*S;U=Math.max(S,.68);
+  const hc=[1,.74,.88,.66,.82];
+  prints.forEach((p,i)=>{
+    if(p.asp){p.h=Math.round(H0*hc[i%5]/4)*4;p.w=Math.round(Math.min(clamp(p.asp,.68,1.5)*p.h,.7*W)/8)*8;p.gap=32}
+    else{p.w=p.w0*S;p.h=p.h0*S;p.gap=p.gap0*S}
+  });
+  cen=[];let run=0;
+  for(const p of prints){cen.push(run+p.w/2);run+=p.w+p.gap}
+  C=Math.max(run,2*Math.PI*420*S);R=C/(2*Math.PI);D=(Hh/2)/Math.tan(15*DEG);
+  dotS=[];
+  for(let i=0;i<n;i++){const a=cen[i],b=i+1<n?cen[i+1]:cen[0]+C,m=Math.max(1,Math.round((b-a)/(16*U)));for(let j=0;j<m;j++)dotS.push(a+(b-a)*j/m)}
+  dotData=new Float32Array(dotS.length*3);
+  gl.bindBuffer(gl.ARRAY_BUFFER,dotInst);gl.bufferData(gl.ARRAY_BUFFER,dotData.byteLength,gl.DYNAMIC_DRAW);
+  const tb=thumbsEl.firstElementChild;
+  if(tb){tw=tb.offsetWidth;th=tb.offsetHeight;tg=parseFloat(getComputedStyle(thumbsEl).columnGap)||12}
+  const ns=prints[0]&&prints[0].num;if(ns){numW=ns.offsetWidth;numH=ns.offsetHeight}
+  readUiRects();
+  if(state!=='closed'&&openIdx>=0){box=openBox(openIdx);fillThumbs(openIdx)}
+  // snap the camera to its new goals
+  cam.p.x=cam.p.g=tilt;cam.p.v=0;
+  cam.l.x=cam.l.g=liftGoal(tilt);cam.l.v=0;
+  cam.d.x=cam.d.g=distGoal(tilt);cam.d.v=0;
+  Xp=Xpp=null;
+}
+function readUiRects(){uiRects=[$('h1'),bTheme,bFront,bLoad,capEl,$('#more')].map(e=>e.getBoundingClientRect())}
+const liftGoal=p=>-H0*(.546-.322*(1-Math.cos(p)));
+function distGoal(p){
+  const t=2*Math.tan(15*DEG)*.92,s=Math.abs(Math.sin(p));
+  let d=Math.max(R+D,(2*R*s+H0*Math.cos(p))/t);
+  if(W<Hh)d=Math.max(d,2*R*s/(t*W/Hh));
+  return d;
+}
+function openBox(i){
+  const p=prints[i],w=p.w,h=p.h;let zoom,cx,top;const gap=tier==='wide'?16:8;
+  if(tier==='wide'){zoom=Math.max(1,Math.min(.72*Hh/h,.42*W/w));cx=.27*W;top=Hh/2-zoom*(h/2+8*U)}
+  else if(tier==='short'){const room=Hh-72-(th+8)-10;zoom=Math.min(room/h,.39*W/w);cx=.235*W;top=72+(room-zoom*h)/2}
+  else{const head=W<=560?108:100,ct=colEl.getBoundingClientRect().top,room=Math.max(40,ct-16-(th+8)-head);zoom=Math.min(room/h,.78*W/w);cx=W/2;top=head+(room-zoom*h)/2}
+  const rowW=4*tw+3*tg,left=cx-zoom*w/2,maxR=tier==='short'?Math.min(W-12,.47*W-10):W-12;
+  const shift=clamp(left,12,Math.max(12,maxR-rowW))-left;
+  return {zoom,cx,top,gap,shift};
+}
+
+/* ---------- media ---------- */
+function loadPhotos(){
+  for(const ph of photos){
+    const img=new Image();img.decoding='async';
+    img.onload=()=>{const old=ph.tex;ph.tex=makeTex(img);ph.aspect=img.naturalWidth/img.naturalHeight;gl.deleteTexture(old)};
+    img.onerror=()=>console.warn('Photo did not load:',ph.url);
+    img.src=ph.url;
+  }
+}
+
+/* ---------- thumbnails ---------- */
+const thumbBtns=[];
+for(let s=0;s<4;s++){
+  const b=document.createElement('button');b.type='button';b.style.setProperty('--i',s);
+  b.addEventListener('pointerenter',()=>{clearTimeout(hoverTimer);hoverTimer=setTimeout(()=>want(s),60)});
+  b.addEventListener('pointerleave',()=>clearTimeout(hoverTimer));
+  b.addEventListener('click',()=>{clearTimeout(hoverTimer);want(s)});
+  thumbsEl.appendChild(b);thumbBtns.push(b);
+}
+function fillThumbs(i){
+  thumbBtns.forEach((b,s)=>{
+    const j=(i+s)%n,ph=photos[j];
+    b.setAttribute('aria-label','Show '+prints[j].title);
+    b.style.backgroundImage=`url("${ph.url}")`;b.style.backgroundSize='cover';b.style.backgroundPosition=`${ph.kx*100}% ${ph.ky*100}%`;
+  });
+  markThumbs();
+}
+const markThumbs=()=>thumbBtns.forEach((b,s)=>b.classList.toggle('on',s===wanted));
+function want(s){if(state!=='open')return;wanted=s;markThumbs();trySoak()}
+function trySoak(){
+  if(soak)return;
+  let pi=-1,to=0,slot=0;
+  if(state==='open'&&prints[openIdx].disp!==(openIdx+wanted)%n){pi=openIdx;slot=wanted;to=(openIdx+wanted)%n}
+  else{const j=prints.findIndex(p=>p.disp!==p.photo);if(j>=0&&!(state==='open'&&j===openIdx)){pi=j;slot=0;to=prints[j].photo}}
+  if(pi<0)return;
+  const p=prints[pi],b=openBox(pi),a=p.w/p.h;
+  const ox=(b.shift+slot*(tw+tg)+tw/2)/b.zoom/p.h,oy=1+(b.gap+th/2)/b.zoom/p.h;
+  const nx=clamp(ox,0,a)-ox,ny=clamp(oy,0,1)-oy,near=Math.hypot(nx,ny);
+  const far=Math.max(...[[0,0],[a,0],[0,1],[a,1]].map(c=>Math.hypot(c[0]-ox,c[1]-oy)));
+  soak={pi,from:p.disp,to,start:T(),d:dur(2),ox,oy,near,far};
+}
+
+/* ---------- project open / close ---------- */
+function fillProject(i){
+  const p=prints[i];
+  $('#pNo').textContent=`No ${pad(i+1)} / ${pad(n)}`;$('#pTitle').textContent=p.title;
+  p.facts.forEach((f,k)=>{$('#fL'+(k+1)).textContent=f[0];$(['#fS','#fM','#fY','#fW'][k]).textContent=f[1]});
+  const c=photos[i].credit;$('#pCred').innerHTML=`Photo: <a href="${c[1]}" target="_blank" rel="noopener">${c[0]}</a>, ${c[2]}`;
+  $('#n1').textContent=p.note[0];$('#n2').textContent=p.note[1];$('#n3').textContent=p.note[2];
+}
+projEl.querySelectorAll('.t').forEach((e,i)=>e.style.setProperty('--i',i));
+function openProject(i){
+  if(state==='open')return;
+  const now=T();
+  // turn the chosen print to the front by the shorter way
+  turn.target=Math.round(turn.target);lastWheel=0;
+  let rem=0;for(const g of glides)rem+=g.amt;
+  let d=((i-(turn.target+rem))%n+n)%n;if(d>n/2)d-=n;
+  if(d)addGlide(d,Math.min(2.2,1.5+.2*(Math.abs(d)-1)));
+  state='open';openIdx=i;tOpen=now;veilFloor=veil;wanted=0;
+  const P=pTw?tv(pTw,now):0;
+  pTw=tween(P,1,0,2.4,E.open);
+  const order=prints.map((p,j)=>j).sort((a,b)=>Math.abs(wrapC(cen[a]-cen[i]))-Math.abs(wrapC(cen[b]-cen[i])));
+  order.forEach((j,r)=>{const p=prints[j];p.rank=Math.min(r,8);
+    p.rollTw=j===i?tween(p.roll,0,0,.01,E.roll):tween(p.roll,1,.06*p.rank,1.75,E.roll)});
+  fillProject(i);fillThumbs(i);box=openBox(i);
+  capShowAt=now+dur(2.4);
+  projEl.inert=false;thumbsEl.inert=false;
+  projEl.classList.add('open');thumbsEl.classList.add('open');document.body.classList.add('open');
+}
+function closeProject(){
+  if(state!=='open')return;
+  const now=T(),P=tv(pTw,now),full=P>=.999;
+  state='closing';
+  pTw=tween(P,0,.15,2.8,E.close);
+  for(const p of prints)p.rollTw=tween(p.roll,0,.4+.07*p.rank,2,E.close);
+  foldGlides(now);turn.target=Math.round(turn.target);
+  wanted=0;markThumbs();trySoak();
+  tilt=0;
+  if(full){cam.p.x=cam.p.g=0;cam.p.v=0;cam.l.x=cam.l.g=liftGoal(0);cam.l.v=0;cam.d.x=cam.d.g=distGoal(0);cam.d.v=0}
+  if(projEl.contains(document.activeElement)||thumbsEl.contains(document.activeElement))cv.focus({preventScroll:true});
+  projEl.inert=true;thumbsEl.inert=true;
+  projEl.classList.remove('open');thumbsEl.classList.remove('open');document.body.classList.remove('open');
+  cv.focus({preventScroll:true});
+}
+function resetProject(){
+  state='closed';openIdx=-1;pTw=null;soak=null;box=null;veil=v1=veilGoal=0;
+  projEl.inert=true;thumbsEl.inert=true;
+  projEl.classList.remove('open');thumbsEl.classList.remove('open');document.body.classList.remove('open');
+}
+
+/* ---------- simulation ---------- */
+function softSpring(s,target,w,dt){
+  if(reduced){s.x=s.g=target;s.v=0;return}
+  s.g=approach(s.g,target,5,dt);
+  s.v+=(w*w*(s.g-s.x)-2*w*s.v)*dt;s.x+=s.v*dt;
+}
+function step(dt,t){
+  const dragging=ptr&&ptr.dragging;
+  if(reduced){turn.x=turn.g=turn.target;turn.v=0}
+  else{
+    turn.g=dragging?turn.target:approach(turn.g,turn.target,5,dt);
+    const k=dragging?140:30,w=Math.sqrt(k);
+    turn.v+=(k*(turn.g-turn.x)-2*w*turn.v)*dt;turn.x+=turn.v*dt;
+  }
+  for(let i=glides.length-1;i>=0;i--){const g=glides[i];if(t>=g.start+g.d){turn.x+=g.amt;turn.g+=g.amt;turn.target+=g.amt;glides.splice(i,1)}}
+  softSpring(cam.p,tilt,5,dt);
+  softSpring(cam.l,liftGoal(tilt),3.2,dt);
+  softSpring(cam.d,distGoal(tilt),3,dt);
+  // paper physics
+  const X=posToPx(dispPos(t));
+  if(Xp===null){Xp=Xpp=X}
+  let acc=clamp((X-2*Xp+Xpp)/(dt*dt),-30000,30000),spin=(X-Xp)/dt/R;
+  Xpp=Xp;Xp=X;
+  if(reduced){acc=0;spin=0}
+  for(const p of prints){
+    const w=2*Math.PI*Math.sqrt(H0/p.h);
+    p.sv+=(.85*acc-w*w*p.s-2*.34*w*p.sv)*dt;p.s=clamp(p.s+p.sv*dt,-.6*p.h,.6*p.h);
+    p.fv+=(spin*spin*R-w*w*p.f-2*.7*w*p.fv)*dt;p.f=clamp(p.f+p.fv*dt,0,.8*p.h);
+  }
+  const rw=2*Math.PI*2.4;
+  ripple.v+=(.1*acc-rw*rw*ripple.x-2*.3*rw*ripple.v)*dt;ripple.x+=ripple.v*dt;
+  rHi=(rHi+1)&255;rHist[rHi]=reduced?0:ripple.x;lastDt=dt;
+  // veil: two cascaded approaches
+  const P=pTw?tv(pTw,t):0;
+  veilGoal=state==='open'?Math.max(veilFloor,sstep((t-tOpen)/1.7)):clamp(14*P*P);
+  if(reduced)v1=veil=veilGoal;
+  else{v1=approach(v1,veilGoal,veilGoal>v1?9:2.4,dt);veil=approach(veil,v1,v1>veil?9:2.4,dt)}
+}
+
+/* ---------- camera ---------- */
+const VP=new Float32Array(16),Pm=new Float32Array(16),Vm=new Float32Array(16);
+let camScale=1;
+function camera(P){
+  const b=box||{zoom:1,cx:W/2,top:Hh/2};
+  const pitch=mix(cam.p.x,0,P),lift=mix(cam.l.x,(b.top-Hh/2)/b.zoom,P),dist=mix(cam.d.x,R+D/b.zoom,P),
+    pan=mix(0,(W/2-b.cx)/b.zoom,P),shift=mix(.0714*H0*Math.cos(cam.p.x),0,P);
+  const f=1/Math.tan(15*DEG),nr=20,fr=16000;
+  Pm.fill(0);Pm[0]=f/(W/Hh);Pm[5]=f;Pm[10]=(fr+nr)/(nr-fr);Pm[11]=-1;Pm[14]=2*fr*nr/(nr-fr);
+  Pm[9]+=2*shift/Hh;
+  const e=[pan,lift+Math.sin(pitch)*dist,Math.cos(pitch)*dist];
+  let z=[e[0]-pan,e[1]-lift,e[2]];let l=Math.hypot(...z);z=z.map(v=>v/l);
+  let x=[z[2],0,-z[0]];l=Math.hypot(...x);x=x.map(v=>v/l); // up x z with up = +Y
+  const y=[z[1]*x[2]-z[2]*x[1],z[2]*x[0]-z[0]*x[2],z[0]*x[1]-z[1]*x[0]];
+  Vm.set([x[0],y[0],z[0],0,x[1],y[1],z[1],0,x[2],y[2],z[2],0,-(x[0]*e[0]+x[1]*e[1]+x[2]*e[2]),-(y[0]*e[0]+y[1]*e[1]+y[2]*e[2]),-(z[0]*e[0]+z[1]*e[1]+z[2]*e[2]),1]);
+  for(let c=0;c<4;c++)for(let r=0;r<4;r++){let s=0;for(let k=0;k<4;k++)s+=Pm[k*4+r]*Vm[c*4+k];VP[c*4+r]=s}
+  camScale=D/Math.max(1,dist-R);
+}
+const tmp=[0,0,0];
+function proj(x,y,z,o){
+  const m=VP,cx=m[0]*x+m[4]*y+m[8]*z+m[12],cy=m[1]*x+m[5]*y+m[9]*z+m[13],cw=m[3]*x+m[7]*y+m[11]*z+m[15];
+  o[0]=(cx/cw*.5+.5)*W;o[1]=(.5-cy/cw*.5)*Hh;o[2]=cw;return o;
+}
+function railProj(x,y,push,o){
+  const k=curK;let X,Z,nx=0,nz=1;
+  if(k<1e-6){X=x;Z=R}else{const a=k*x,s=Math.sin(a/2);X=Math.sin(a)/k;Z=R-2*s*s/k;nx=Math.sin(a);nz=Math.cos(a)}
+  return proj(X+nx*push,y,Z+nz*push,o);
+}
+function printProj(p,u,v,o){
+  const l=Math.pow(v,1.7),x=p.xr+(u-.5)*p.w+p.ds*l,k=curK;let X,Z,nx=0,nz=1;
+  if(k<1e-6){X=x;Z=R}else{const a=k*x,s=Math.sin(a/2);X=Math.sin(a)/k;Z=R-2*s*s/k;nx=Math.sin(a);nz=Math.cos(a)}
+  return proj(X+nx*p.df*l,-p.h*v+p.hem*v*v,Z+nz*p.df*l,o);
+}
+function sdPoly(pts,x,y){
+  let d=1e18,inside=false;
+  for(let i=0,j=pts.length-2;i<pts.length;j=i,i+=2){
+    const xi=pts[i],yi=pts[i+1],xj=pts[j],yj=pts[j+1],ex=xj-xi,ey=yj-yi,wx=x-xi,wy=y-yi;
+    const t=clamp((wx*ex+wy*ey)/(ex*ex+ey*ey||1)),dx=wx-ex*t,dy=wy-ey*t;
+    d=Math.min(d,dx*dx+dy*dy);
+    if((yi>y)!==(yj>y)&&x<ex*(y-yi)/(ey||1e-9)+xi)inside=!inside;
+  }
+  return inside?Math.sqrt(d):-Math.sqrt(d);
+}
+
+/* ---------- frame ---------- */
+let last=T(),capIdx=-1;
+const shown=new Set();
+function frame(ms){
+  requestAnimationFrame(frame);
+  const now=ms/1000,fdt=clamp(now-last,1/240,1/30);last=now;
+  if(lastWheel&&now-lastWheel>.16){turn.target=Math.round(turn.target);lastWheel=0}
+  for(let s=0;s<2;s++)step(fdt/2,now-fdt/2+s*fdt/2);
+  const P=pTw?tv(pTw,now):0;
+  if(state==='closing'&&now>=pTw.start+pTw.d){state='closed';openIdx=-1;box=null}
+  flat=P*P;curK=(1-flat)/R;
+  curPos=dispPos(now);curX=posToPx(curPos);
+  camera(P);
+  // per-print values
+  for(const p of prints){
+    p.roll=p.rollTw?tv(p.rollTw,now):0;
+    p.xr=wrapC(cen[prints.indexOf(p)]-curX);
+    p.ang=p.xr/R;
+    const F=sstep((Math.abs(p.ang)-Math.PI/2)/(.35*Math.PI));
+    p.er=Math.max(p.roll,veil*F);
+    p.ds=.2*p.h*Math.tanh(p.s/(.2*p.h));p.df=.34*p.h*Math.tanh(p.f/(.34*p.h));
+    p.hem=(p.ds*p.ds+p.df*p.df)/(2*p.h)*.7;
+    p.cos=Math.cos(p.ang*(1-flat));
+  }
+  // soak
+  let sk=null;
+  if(soak){
+    const t=now-soak.start;
+    if(t>=soak.d){prints[soak.pi].disp=soak.to;soak=null;trySoak()}
+  }
+  if(soak){
+    const t=now-soak.start,e=E.soak(clamp(t/soak.d));
+    sk={front:mix(soak.near-.5*.56-.03,soak.far+.34+.03+.01,e),wave:.03*(1-.7*e),fade:sstep(t/.14),t};
+  }
+  if(scrollY>Hh)return; // ring is covered by the content
+  render(now,sk);
+  ui(now,fdt,P);
+}
+
+function setTheme(prog){
+  const u=prog.u;
+  let A=THEMES[theme],B=A,dr=[0,0,0,0],tm=0;
+  if(drop){A=THEMES[drop.from];B=THEMES[drop.to];dr=[drop.cx,drop.cy,drop.rmax,drop.e];tm=drop.t}
+  gl.uniform3fv(u.uPageA,A.pageV);gl.uniform3fv(u.uPageB,B.pageV);
+  if(u.uInkA){gl.uniform3fv(u.uInkA,A.inkV);gl.uniform3fv(u.uInkB,B.inkV)}
+  if(u.uDotA){gl.uniform3fv(u.uDotA,A.dotV);gl.uniform3fv(u.uDotB,B.dotV)}
+  gl.uniform4fv(u.uDrop,dr);gl.uniform3f(u.uScr,cv.height,cv.height/Hh,tm);
+}
+function cropFor(p,ph){
+  const side=p.border?.062*p.w:0,iw=p.w-2*side,ih=p.h-side*2.55,aa=iw/ih,pa=ph.aspect;
+  let fx=1,fy=1,ox=0,oy=0;
+  if(pa>aa){fx=aa/pa;ox=ph.kx*(1-fx)}else{fy=pa/aa;oy=ph.ky*(1-fy)}
+  return [ox,oy,fx,fy];
+}
+function render(now,sk){
+  gl.viewport(0,0,cv.width,cv.height);
+  gl.clearColor(0,0,0,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+  // page
+  gl.disable(gl.DEPTH_TEST);gl.useProgram(bgProg.p);setTheme(bgProg);
+  gl.bindVertexArray(emptyVAO);gl.drawArrays(gl.TRIANGLES,0,3);
+  // prints
+  gl.enable(gl.DEPTH_TEST);gl.depthFunc(gl.LESS);
+  const u=printProg.u;gl.useProgram(printProg.p);setTheme(printProg);
+  gl.uniformMatrix4fv(u.uVP,false,VP);gl.uniform1f(u.uK,curK);gl.uniform1f(u.uR,R);
+  gl.uniform1i(u.uTex,0);gl.uniform1i(u.uTex2,1);
+  gl.bindVertexArray(meshVAO);
+  prints.forEach((p,i)=>{
+    if(p.er>=.993)return;
+    gl.uniform1f(u.uCx,p.xr);gl.uniform1f(u.uW,p.w);gl.uniform1f(u.uH,p.h);
+    gl.uniform1f(u.uSway,p.ds);gl.uniform1f(u.uFlare,p.df);gl.uniform1f(u.uHem,p.hem);gl.uniform1f(u.uRoll,p.er);
+    gl.uniform1f(u.uBorder,p.border?1:0);gl.uniform1f(u.uAspect,p.w/p.h);
+    const side=p.border?.062*p.w:0;
+    gl.uniform4f(u.uInset,side/p.w,side/p.h,side/p.w,1.55*side/p.h);
+    let a=photos[p.disp],b=a;
+    if(sk&&soak.pi===i){a=photos[soak.to];b=photos[soak.from];
+      gl.uniform4f(u.uSoakA,soak.ox,soak.oy,sk.front,sk.wave);gl.uniform4f(u.uSoakB,1,sk.fade,sk.t,p.h*camScale);}
+    else gl.uniform4f(u.uSoakB,0,0,0,0);
+    gl.uniform4fv(u.uCrop,cropFor(p,a));gl.uniform4fv(u.uCrop2,cropFor(p,b));
+    gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,a.tex);
+    gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,b.tex);
+    gl.drawElements(gl.TRIANGLES,meshIdx.length,gl.UNSIGNED_SHORT,0);
+  });
+  // rail dots
+  const size=6.6*U,yc=12.5*U;
+  for(let i=0;i<dotS.length;i++){
+    const x=wrapC(dotS[i]-curX),ang=Math.abs(x/R),F=sstep((ang-Math.PI/2)/(.35*Math.PI));
+    const lag=Math.min(255,Math.round(ang/Math.PI*.5/lastDt)),r=rHist[(rHi-lag)&255];
+    dotData[i*3]=x;dotData[i*3+1]=Math.tanh(r)*.9*.6*size;dotData[i*3+2]=veil*F;
+  }
+  const ru=railProg.u;gl.useProgram(railProg.p);setTheme(railProg);
+  gl.uniformMatrix4fv(ru.uVP,false,VP);gl.uniform1f(ru.uR,R);gl.uniform1f(ru.uYc,yc);gl.uniform1f(ru.uHalf,8*U);
+  gl.bindVertexArray(dotVAO);
+  gl.bindBuffer(gl.ARRAY_BUFFER,dotInst);gl.bufferSubData(gl.ARRAY_BUFFER,0,dotData);
+  gl.uniform1f(ru.uK,curK);gl.uniform1f(ru.uSize,size);gl.uniform1f(ru.uPush,0);gl.uniform1f(ru.uMode,0);
+  gl.drawArraysInstanced(gl.TRIANGLES,0,30,dotS.length);
+  // marker: never turns, so it is drawn flat
+  gl.bindVertexArray(sqVAO);gl.uniform1f(ru.uK,0);
+  gl.uniform1f(ru.uSize,16*U);gl.uniform1f(ru.uPush,1.5);gl.uniform1f(ru.uMode,2);gl.drawArrays(gl.TRIANGLES,0,6);
+  gl.uniform1f(ru.uSize,9*U);gl.uniform1f(ru.uPush,2.5);gl.uniform1f(ru.uMode,3);gl.drawArrays(gl.TRIANGLES,0,6);
+  gl.bindVertexArray(dotVAO);gl.uniform1f(ru.uK,curK);
+  gl.uniform1f(ru.uSize,size);gl.uniform1f(ru.uPush,3.5);gl.uniform1f(ru.uMode,1);
+  gl.drawArraysInstanced(gl.TRIANGLES,0,30,dotS.length);
+  gl.bindVertexArray(null);
+  if(drop&&now>=drop.start+drop.d)endDrop();
+}
+
+/* ---------- DOM per frame ---------- */
+const o3=[0,0,0];
+function polyOf(p){
+  const vb=1-p.er,pts=[];
+  for(let k=0;k<=6;k++){printProj(p,k/6,0,o3);pts.push(o3[0],o3[1])}
+  for(const v of [1/3,2/3,1])if(v<1){printProj(p,1,v*vb,o3);pts.push(o3[0],o3[1])}
+  for(let k=6;k>=0;k--){printProj(p,k/6,vb,o3);pts.push(o3[0],o3[1])}
+  for(const v of [2/3,1/3]){printProj(p,0,v*vb,o3);pts.push(o3[0],o3[1])}
+  printProj(p,.5,vb/2,o3);
+  return {pts,depth:o3[2]};
+}
+function ui(now,dt,P){
+  for(const p of prints)p.poly=p.er<.993?polyOf(p):null;
+  const fi=frontIdx();
+  prints.forEach((p,i)=>{
+    const s=p.num;
+    railProj(p.xr-p.w/2+8*U,30*U,0,o3);
+    const sx=o3[0],sy=o3[1]-8,dep=o3[2];
+    let ht=0;
+    for(const q of prints){
+      if(q===p||!q.poly)continue;
+      const face=clamp((q.cos-.08)/.3);if(face<=0)continue;
+      const dd=clamp((dep-q.poly.depth-4)/60);if(dd<=0)continue;
+      const v=sstep((sdPoly(q.poly.pts,sx,o3[1])+6)/16)*face*dd;
+      if(v>ht)ht=v;
+    }
+    p.hid=reduced?ht:approach(p.hid,ht,11,dt);
+    let op=(.28+.72*sstep((p.cos+.2)/.7))*(1-p.er)*(1-p.hid);
+    const l=sx,t=sy-numH,r=sx+numW,b=sy;
+    if(l<0||t<0||r>W||b>Hh)op=0;
+    else for(const q of uiRects)if(l<q.right+4&&r>q.left-4&&t<q.bottom+4&&b>q.top-4){op=0;break}
+    s.style.transform=`translate3d(${sx.toFixed(1)}px,${t.toFixed(1)}px,0)`;
+    s.style.opacity=op<.004?'0':op.toFixed(3);
+    s.classList.toggle('f',i===fi);
+  });
+  // thumbnail row follows the print's bottom-left corner
+  if(state!=='closed'&&openIdx>=0&&box){
+    const p=prints[openIdx];printProj(p,0,1,o3);
+    const maxR=tier==='short'?Math.min(W-12,.47*W-10):W-12,rowW=4*tw+3*tg;
+    const left=clamp(o3[0],12,Math.max(12,maxR-rowW));
+    thumbsEl.style.transform=`translate3d(${left.toFixed(1)}px,${(o3[1]+box.gap).toFixed(1)}px,0)`;
+  }
+  // caption
+  setCaption(state==='open'&&now>=capShowAt?openIdx:fi);
+  if(drop)paintDropText();
+}
+function setCaption(i){
+  if(i===capIdx||i<0)return;
+  const first=capIdx<0;capIdx=i;
+  cntEl.textContent=`${pad(i+1)} / ${pad(n)}`;ttlEl.textContent=prints[i].title;
+  if(!first&&!reduced&&ttlEl.animate)ttlEl.animate([{transform:'translateY(105%)'},{transform:'none'}],{duration:900,easing:'cubic-bezier(.16,1,.3,1)'});
+  uiRects[4]=capEl.getBoundingClientRect();
+}
+
+/* ---------- theme drop ---------- */
+const inkEls=[...document.querySelectorAll('[data-c]')];
+bTheme.addEventListener('click',()=>{
+  if(drop)return;
+  const r=bTheme.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;
+  const far=Math.max(Math.hypot(cx,cy),Math.hypot(W-cx,cy),Math.hypot(cx,Hh-cy),Math.hypot(W-cx,Hh-cy));
+  const to=theme==='light'?'dark':'light';
+  drop={from:theme,to,start:T(),d:dur(1.9),cx,cy,rmax:1.12*far+8,e:0,t:0};
+  bTheme.textContent=to==='dark'?'Light':'Dark';
+});
+function paintDropText(){
+  const now=T();drop.t=now-drop.start;drop.e=E.close(clamp(drop.t/drop.d));
+  const A=THEMES[drop.from],B=THEMES[drop.to];
+  const els=inkEls.concat(prints.map(p=>p.num));
+  for(const el of els){
+    const role=el.dataset.c||(el.classList.contains('f')?'ink':'muted');
+    const r=el.getBoundingClientRect();if(!r.width)continue;
+    const ang=Math.atan2(r.top+r.height/2-drop.cy,r.left+r.width/2-drop.cx);
+    const rad=drop.e*drop.rmax*(1+.05*(1-drop.e)*Math.sin(3*ang+drop.t*1.4));
+    el.style.color='transparent';el.style.webkitBackgroundClip='text';el.style.backgroundClip='text';
+    el.style.backgroundImage=`radial-gradient(circle at ${(drop.cx-r.left).toFixed(1)}px ${(drop.cy-r.top).toFixed(1)}px,${B[role]} ${rad.toFixed(1)}px,${A[role]} ${(rad+1.5).toFixed(1)}px)`;
+  }
+}
+function endDrop(){
+  theme=drop.to;drop=null;
+  document.documentElement.dataset.theme=theme;
+  metaTC.setAttribute('content',THEMES[theme].page);
+  for(const el of inkEls.concat(prints.map(p=>p.num))){el.style.color='';el.style.webkitBackgroundClip='';el.style.backgroundClip='';el.style.backgroundImage=''}
+}
+
+/* ---------- input ---------- */
+function hitPrint(x,y){
+  let best=-1,bd=Infinity;
+  prints.forEach((p,i)=>{if(!p.poly||p.cos<.15)return;if(sdPoly(p.poly.pts,x,y)>=0&&p.poly.depth<bd){bd=p.poly.depth;best=i}});
+  return best;
+}
+cv.addEventListener('pointerdown',e=>{
+  if(e.button>0||ptr)return;
+  cv.setPointerCapture(e.pointerId);
+  ptr={id:e.pointerId,x0:e.clientX,y0:e.clientY,dragging:false,samples:[]};
+});
+cv.addEventListener('pointermove',e=>{
+  if(!ptr||e.pointerId!==ptr.id)return;
+  const now=T();
+  if(!ptr.dragging){
+    if(Math.hypot(e.clientX-ptr.x0,e.clientY-ptr.y0)<6)return;
+    foldGlides(now);lastWheel=0;
+    ptr.dragging=true;ptr.x0=e.clientX;ptr.y0=e.clientY;ptr.startPx=posToPx(turn.target);ptr.startTilt=tilt;
+    cv.classList.add('drag');
+  }
+  const dx=e.clientX-ptr.x0,dy=e.clientY-ptr.y0;
+  if(state==='open'&&box){
+    const p=prints[openIdx],ci=ptr.startPx-wrapC(ptr.startPx-cen[openIdx]);
+    const hi=(box.cx-24)/box.zoom-p.w/2,lo=p.w/2-(W-24-box.cx)/box.zoom;
+    const off=clamp(ptr.startPx-dx/box.zoom-ci,Math.min(lo,0),Math.max(hi,0));
+    turn.target=pxToPos(ci+off);
+  }else{
+    turn.target=pxToPos(ptr.startPx-dx);
+    if(state==='closed'&&e.pointerType!=='touch')tilt=clamp(ptr.startTilt+.28*DEG*dy,-78*DEG,84*DEG);
+  }
+  ptr.samples.push([now,turn.target]);
+  while(ptr.samples.length>2&&now-ptr.samples[0][0]>.1)ptr.samples.shift();
+});
+function endPtr(e,cancel){
+  if(!ptr||e.pointerId!==ptr.id)return;
+  const p=ptr;ptr=null;cv.classList.remove('drag');
+  if(p.dragging){
+    if(state==='open')return;
+    const now=T(),sm=p.samples.filter(s=>now-s[0]<=.12);
+    let sp=0;if(sm.length>1){const a=sm[0],b=sm[sm.length-1];if(b[0]-a[0]>.004)sp=(b[1]-a[1])/(b[0]-a[0])}
+    let T2;
+    if(Math.abs(sp)>.4){
+      const sg=Math.sign(sp);let pr=turn.target+.3*sp;
+      if((pr-turn.g)*sg<0)pr=turn.g;
+      T2=Math.round(pr);if((T2-turn.x)*sg<.14*Math.abs(sp))T2+=sg;
+    }else T2=Math.round(turn.target);
+    turn.target=T2;turn.g=T2;
+    return;
+  }
+  if(cancel)return;
+  if(state==='open'){closeProject();return}
+  const i=hitPrint(e.clientX,e.clientY);
+  if(i>=0)openProject(i);
+}
+cv.addEventListener('pointerup',e=>endPtr(e,false));
+cv.addEventListener('pointercancel',e=>endPtr(e,true));
+addEventListener('wheel',e=>{
+  if(e.ctrlKey||scrollY>Hh*.5)return;
+  const side=Math.abs(e.deltaX)>Math.abs(e.deltaY)||e.shiftKey;
+  if(!side&&state!=='open')return; // vertical wheel scrolls down to the content
+  e.preventDefault();
+  const now=T();
+  if(now<wheelIgnore){wheelIgnore=Math.max(wheelIgnore,now+.25);return}
+  if(state==='open'){closeProject();wheelIgnore=now+.9;return}
+  let d=Math.abs(e.deltaX)>Math.abs(e.deltaY)?e.deltaX:e.deltaY;
+  d*=e.deltaMode===1?33:e.deltaMode===2?Hh:1;
+  if(!d)return;
+  const i=Math.round(turn.target),dist=d>0?posToPx(i+1)-posToPx(i):posToPx(i)-posToPx(i-1);
+  turn.target+=d/dist;lastWheel=now;
+},{passive:false});
+addEventListener('keydown',e=>{
+  if(e.key==='Escape'){closeProject();return}
+  if(scrollY>Hh*.5||(e.target.closest&&e.target.closest('#land')))return; // keys read the page once it is scrolled
+  const onBtn=e.target.closest&&e.target.closest('button,input,a,select,textarea');
+  if(e.key==='ArrowLeft'||e.key==='ArrowRight'){
+    e.preventDefault();
+    if(state==='open'){closeProject();return}
+    addGlide(e.key==='ArrowRight'?1:-1,1.5);return;
+  }
+  if(e.key==='ArrowUp'||e.key==='ArrowDown'){
+    e.preventDefault();
+    if(state==='closed')tilt=clamp(tilt+(e.key==='ArrowDown'?12:-12)*DEG,-78*DEG,84*DEG);
+    return;
+  }
+  if((e.key==='Enter'||e.key===' ')&&!onBtn){
+    e.preventDefault();
+    if(state==='open')closeProject();else openProject(frontIdx());
+  }
+});
+backEl.addEventListener('click',closeProject);
+bFront.addEventListener('click',()=>{if(state==='closed')tilt=0});
+bLoad.addEventListener('click',()=>{closeProject();document.getElementById('find').scrollIntoView({behavior:reduced?'auto':'smooth'})});
+let rzT=0;
+addEventListener('resize',()=>{cancelAnimationFrame(rzT);rzT=requestAnimationFrame(layout)});
+
+
+/* ---------- landing: scroll state ---------- */
+const onScroll=()=>{const past=scrollY>Hh*.5;document.body.classList.toggle('past',past);if(past&&state==='open')closeProject()};
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+/* ---------- companion finder (Step 4) and booking request (Step 5) ---------- */
+// shortcut: sample profiles until the real companions are announced (1-7 Dec 2026); replace with the real list then
+const ROUTES={cg:'Cầu Giấy alleys: student life',oq:'Old Quarter: food and culture'};
+const DAYS={wk:'Weekday evenings',sat:'Saturday',sun:'Sunday'};
+const PEOPLE=[
+ {n:'Minh Anh',m:'English Language, 3rd year',l:[['English','IELTS 7.5']],d:['sat','sun'],r:['oq','cg']},
+ {n:'Hà My',m:'Korean Language and Culture, 2nd year',l:[['Korean','TOPIK 5'],['English','B2']],d:['wk','sat'],r:['oq']},
+ {n:'Thu Trang',m:'Chinese Language and Culture, 3rd year',l:[['Chinese','HSK 5'],['English','B2']],d:['sun'],r:['cg']},
+ {n:'Quang Huy',m:'Japanese Language and Culture, 4th year',l:[['Japanese','JLPT N2']],d:['sat'],r:['oq','cg']},
+ {n:'Bảo Ngọc',m:'English Teacher Education, 2nd year',l:[['English','C1']],d:['wk','sat'],r:['cg']},
+ {n:'Đức Anh',m:'Korean Language and Culture, 3rd year',l:[['Korean','TOPIK 4']],d:['sun'],r:['oq','cg']},
+ {n:'Linh Chi',m:'Chinese Language and Culture, 4th year',l:[['Chinese','HSK 6']],d:['sat','sun'],r:['oq']},
+ {n:'Khánh Vy',m:'Japanese Language and Culture, 2nd year',l:[['Japanese','JLPT N3'],['English','B2']],d:['wk','sun'],r:['cg']}];
+const flt={lang:'',route:'',day:''};let chosen=null;
+const plist=$('#plist'),fR=$('#fRoute'),fL=$('#fLang'),fN=$('#fN'),fD=$('#fDate');
+const initials=s=>s.split(' ').map(w=>w[0]).join('').slice(0,2);
+function renderPeople(){
+  const list=PEOPLE.filter(p=>(!flt.lang||p.l.some(x=>x[0]===flt.lang))&&(!flt.route||p.r.includes(flt.route))&&(!flt.day||p.d.includes(flt.day)));
+  plist.innerHTML=list.length?list.map(p=>{const i=PEOPLE.indexOf(p);return `<article class="prof${chosen===i?' sel':''}">
+    <div class="mono" aria-hidden="true">${initials(p.n)}</div>
+    <div><h3>${p.n}</h3><dl class="kv"><dt>Studies</dt><dd>${p.m}</dd><dt>Speaks</dt><dd>${p.l.map(x=>x[0]+' ('+x[1]+')').join(', ')}</dd><dt>Free</dt><dd>${p.d.map(x=>DAYS[x]).join(', ')}</dd><dt>Routes</dt><dd>${p.r.map(x=>x==='cg'?'Cầu Giấy':'Old Quarter').join(', ')}</dd><dt>Reviews</dt><dd>None yet, new companion</dd></dl></div>
+    <button class="chip pick" type="button" data-i="${i}" aria-pressed="${chosen===i}">${chosen===i?'Chosen':'Choose'}</button></article>`}).join('')
+    :'<p class="empty">No companion matches all three filters yet. Clear one, or send a request with “Any companion” and we will find someone.</p>';
+}
+function fillForm(){
+  const p=chosen==null?null:PEOPLE[chosen];
+  const routes=p?p.r:['cg','oq'],langs=p?p.l.map(x=>x[0]):['English','Korean','Chinese','Japanese'];
+  const keepR=fR.value,keepL=flt.lang&&langs.includes(flt.lang)?flt.lang:fL.value;
+  fR.innerHTML=routes.map(r=>`<option value="${r}">${ROUTES[r]}</option>`).join('');
+  fL.innerHTML=langs.map(l=>`<option>${l}</option>`).join('');
+  if(routes.includes(keepR||flt.route))fR.value=keepR||flt.route;
+  if(langs.includes(keepL))fL.value=keepL;
+  $('#bTitle').textContent=p?'Walk with '+p.n:'Any companion';
+  $('#bSub').textContent=p?`Usually free: ${p.d.map(x=>DAYS[x]).join(', ')}.`:'We match you with a student who speaks your language.';
+  summary();
+}
+function summary(){
+  const n=+fN.value,f=x=>x.toLocaleString('en-US');
+  $('#sWalk').textContent=`${ROUTES[fR.value]}, ${n} guest${n>1?'s':''}, ${fL.value}`;
+  $('#sFee').textContent=`300,000–450,000 VND for the group`+(n>1?`, about ${f(300000/n)}–${f(450000/n)} each`:'');
+}
+document.querySelectorAll('.chips[data-f]').forEach(g=>g.addEventListener('click',e=>{
+  const b=e.target.closest('.chip');if(!b)return;
+  flt[g.dataset.f]=b.dataset.v;g.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',c===b));renderPeople();fillForm();
+}));
+plist.addEventListener('click',e=>{
+  const b=e.target.closest('.pick');if(!b)return;
+  const i=+b.dataset.i;chosen=chosen===i?null:i;renderPeople();fillForm();
+  if(chosen!=null&&innerWidth<=860)$('#book').scrollIntoView({behavior:reduced?'auto':'smooth',block:'start'});
+});
+[fR,fL,fN].forEach(x=>x.addEventListener('change',summary));
+fD.min=new Date(Date.now()+864e5).toISOString().slice(0,10);
+$('#book').addEventListener('submit',e=>{
+  e.preventDefault();
+  const name=$('#fName').value.trim(),mail=$('#fMail').value.trim(),msg=$('#bMsg');
+  if(!fD.value||!name||!/^\S+@\S+\.\S+$/.test(mail)){msg.textContent='Please add a date, your name and an email we can reply to.';return}
+  const p=chosen==null?null:PEOPLE[chosen];
+  const body=[`Companion: ${p?p.n:'Any companion'}`,`Route: ${ROUTES[fR.value]}`,`Language: ${fL.value}`,`Guests: ${fN.value}`,`Date: ${fD.value}`,`Start: ${$('#fTime').value}`,`Name: ${name}`,`Reply to: ${mail}`,`Notes: ${$('#fNote').value||'-'}`].join('\n');
+  // shortcut: no form backend yet, so the request goes out as an email; swap for a Google Form or API before launch
+  location.href=`mailto:${MAIL}?subject=${encodeURIComponent('Walk request: '+ROUTES[fR.value]+', '+fD.value)}&body=${encodeURIComponent(body)}`;
+  msg.textContent='Your email app should open with the request written. Send it and we reply within 24 hours.';
+});
+renderPeople();fillForm();
+
+/* ---------- start ---------- */
+buildPrints();
+layout();
+loadPhotos();
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{layout();capIdx=-1});
+requestAnimationFrame(t=>{last=t/1000;frame(t)});})();
+</script>
+</body>
+</html>
