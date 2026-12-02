@@ -263,7 +263,7 @@ h1,#ctl{transition:none}
 @media (max-width:640px){
   #hdr{padding:0 16px;gap:10px;height:58px}#nav{top:58px}
   #hdr h1{font-size:15px!important}#hdr .brand img{width:32px}#hdr .ulis{width:24px}
-  #bTheme,#bFront{display:none}#hdr #ctl .book{padding:8px 12px;font-size:13px}
+  #hdr #ctl .book{padding:8px 12px;font-size:13px}
 }
 @media (max-width:430px){
   #hdr h1{position:absolute!important;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
@@ -453,6 +453,32 @@ body.intro #nums,body.intro #cap,body.intro #more,body.intro #thumbs,body.intro 
 .js-rv .link.rv path{stroke-dashoffset:600;transition:stroke-dashoffset 1.6s cubic-bezier(.22,1,.36,1)}
 .js-rv .link.rv.in path{stroke-dashoffset:0}
 .js-rv .link.rv{opacity:1;transform:none}
+
+/* ===== v5 ===== */
+#bLang{display:flex;gap:4px;align-items:center;font:600 14px/1 Roboto,sans-serif;padding:8px 4px!important;color:var(--ink)}
+#bLang b{font-weight:500;opacity:.55;padding:2px 3px;border-bottom:2px solid transparent}
+#bLang b.on{opacity:1;font-weight:700;border-bottom-color:var(--gold)}
+#bLang i{font-style:normal;opacity:.4}
+#tools{position:fixed;right:18px;bottom:96px;z-index:7;display:flex;flex-direction:column;align-items:flex-end;gap:8px}
+#tools button{height:auto;display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border-radius:999px;background:var(--page);color:var(--ink);font:600 13px/1 Roboto,sans-serif;text-transform:none;letter-spacing:0;box-shadow:0 0 0 1.5px var(--ink),0 6px 18px rgba(22,63,95,.12);transition:transform .2s}
+#tools button:hover{transform:translateY(-2px)}
+#tools button::before{content:"";width:14px;height:14px;border-radius:50%;background:var(--ink);box-shadow:inset -5px -2px 0 var(--page)}
+#bFront::before{border-radius:3px!important;box-shadow:inset 0 0 0 3px var(--ink),inset 0 0 0 7px var(--page)!important;background:var(--ink)}
+body:not(.ringv) #bFront{display:none}
+#hdr .brand img{content:url(assets/brand/emblem.png)}
+:root[data-theme=dark] #hdr .brand img{content:url(assets/brand/emblem-light.png)}
+#intro .motto{display:flex;align-items:center;gap:16px;margin-top:40px;padding:18px 22px;background:var(--gold-soft);border-left:6px solid var(--gold);border-radius:0 18px 18px 0;max-width:34em;color:var(--ink)}
+#intro .motto .mico{width:44px;height:44px;flex:none}
+#intro .motto strong{display:block;font:700 clamp(22px,2.2vw,32px)/1.15 "Roboto Slab",serif;letter-spacing:-.01em}
+#intro .motto em{display:block;font-style:normal;font-size:15px;line-height:1.45;margin-top:6px;color:var(--muted)}
+.ft-logos img{background:none!important;border-radius:0!important;padding:0!important;width:180px!important;height:auto!important;object-fit:contain}
+.ft details.credits{max-width:1100px;margin:48px auto 0;color:#b8c8d6}
+.ft details.credits summary{cursor:pointer;font-size:14px;font-weight:600;color:#d7e2ea;list-style:none;display:inline-flex;gap:8px;align-items:center}
+.ft details.credits summary::-webkit-details-marker{display:none}
+.ft details.credits summary::after{content:"+";color:var(--gold);font-size:18px;transition:transform .2s}
+.ft details.credits[open] summary::after{transform:rotate(45deg)}
+.ft details.credits p{margin-top:12px;color:#b8c8d6;font-size:13px;max-width:none}
+@media (max-width:640px){#tools{right:10px;bottom:64px}#tools button{width:40px;height:40px;padding:0;justify-content:center;font-size:0;gap:0}#tools button::before{width:16px;height:16px}}
 </style>
 </head>
 <body>
@@ -478,22 +504,24 @@ body.intro #nums,body.intro #cap,body.intro #more,body.intro #thumbs,body.intro 
     <div class="blk crd"><span class="m"><span class="t" id="pCred" data-c="muted"></span></span></div>
     <div class="blk sug"><span class="m"><span class="t mu" id="sgLab" data-c="muted">Suggested companions</span></span><span class="m"><span class="t"><span class="row" id="sgRow"></span></span></span></div>
   </div>
-  <button id="back" type="button"><span class="m"><span class="t" data-c="ink">Back to the ring</span></span></button>
+  <button id="back" type="button"><span class="m"><span class="t" data-c="ink" data-vi="Quay lại vòng ảnh">Back to the ring</span></span></button>
 </section>
 <div id="thumbs" inert></div>
 <header id="hdr">
   <a id="home" class="brand" href="#ring" aria-label="Cultural Companion, back to the ring"><img src="assets/brand/emblem.png" alt="" width="40" height="35"><h1 data-c="ink">Cultural Companion</h1></a>
-  <img class="ulis" src="assets/brand/logo-ulis-220.png" alt="ULIS, University of Languages and International Studies, VNU Hanoi" width="34" height="35">
   <nav id="nav" aria-label="Sections">
-    <a href="#ring">Places</a><a href="#about">About</a><a href="#routes">Routes</a><a href="#find">Companions</a><a href="#how">How it works</a><a href="#prices">Prices</a><a href="#join">Join us</a><a href="#faq">FAQ</a><a href="#contact">Contact</a>
+    <a href="#ring" data-vi="Địa điểm">Places</a><a href="#about" data-vi="Giới thiệu">About</a><a href="#routes" data-vi="Tuyến đi">Routes</a><a href="#find" data-vi="Người đồng hành">Companions</a><a href="#how" data-vi="Cách hoạt động">How it works</a><a href="#prices" data-vi="Chi phí">Prices</a><a href="#join" data-vi="Tham gia">Join us</a><a href="#faq" data-vi="Hỏi đáp">FAQ</a><a href="#contact" data-vi="Liên hệ">Contact</a>
   </nav>
   <div id="ctl">
-    <button id="bTheme" type="button" data-c="ink">Dark</button>
-    <button id="bFront" type="button" data-c="ink">Front view</button>
-    <button id="bLoad" type="button" class="book">Book a walk</button>
+    <button id="bLang" type="button" aria-label="Language / Ngôn ngữ"><b class="on">EN</b><i>/</i><b>VI</b></button>
+    <button id="bLoad" type="button" class="book" data-vi="Đặt lịch">Book a walk</button>
     <button id="menuBtn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
   </div>
 </header>
+<div id="tools" aria-label="View">
+  <button id="bTheme" type="button" data-c="ink" aria-label="Dark / light">Dark</button>
+  <button id="bFront" type="button" data-c="ink" data-vi="Nhìn thẳng" aria-label="Front view">Front view</button>
+</div>
 <div id="cap"><span id="cnt" data-c="ink">03 / 14</span><span class="m" id="ttlm"><span id="ttl" data-c="ink">Alley coffee</span></span></div>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -512,11 +540,11 @@ body.intro #nums,body.intro #cap,body.intro #more,body.intro #thumbs,body.intro 
 
 <section id="intro" aria-labelledby="h-intro">
   <div class="in-copy">
-    <p class="lab">A student project from ULIS, Hanoi</p>
-    <h2 id="h-intro">Every step, a corner of Hanoi</h2>
-    <p class="lead">ULIS language students walk you through Hanoi's alleys, markets and street food. A walk takes 2.5 to 3 hours, for 1 to 4 guests, and costs 300,000 to 450,000 VND for the whole group.</p>
-    <div class="btns"><a class="cta gold" href="#find">Find a companion</a><a class="cta line" href="#ring">See the places</a></div>
-    <p class="motto">Local footprints, global connections.</p>
+    <p class="lab" data-vi="Dự án của sinh viên ULIS, Hà Nội">A student project from ULIS, Hanoi</p>
+    <h2 id="h-intro" data-vi="Mỗi bước chân, một góc Hà Nội">Every step, a corner of Hanoi</h2>
+    <p class="lead" data-vi="Kết nối với sinh viên ngoại ngữ bản địa cho những buổi dạo bộ thoải mái qua ngõ nhỏ, chợ dân sinh, ẩm thực đường phố và nhịp sống thường ngày của Hà Nội. Giao lưu văn hóa theo nhóm nhỏ (1 đến 4 khách, khoảng 2,5 đến 3 giờ), một dự án thử nghiệm do sinh viên thực hiện.">Connect with local language students for casual walks through Hanoi's hidden alleys, neighborhood markets, street food and everyday culture. Small-group cultural exchange (1 to 4 guests, about 2.5 to 3 hours), a student-led prototype.</p>
+    <div class="btns"><a class="cta gold" href="#find" data-vi="Tìm người đồng hành">Find a companion</a><a class="cta line" href="#ring" data-vi="Xem các địa điểm">See the places</a></div>
+    <p class="motto"><svg class="mico" aria-hidden="true"><use href="#s-steps"/></svg><span><strong>Local footprints, global connections.</strong><em data-vi="Mỗi bước chân ULIS, kết nối thế giới với ngõ ngách Hà Nội.">Every ULIS step connects the world with Hanoi's alleys.</em></span></p>
   </div>
   <div class="in-art" aria-hidden="true">
     <svg viewBox="0 0 560 560">
@@ -553,23 +581,23 @@ body.intro #nums,body.intro #cap,body.intro #more,body.intro #thumbs,body.intro 
   </div>
 </section>
 <div id="ring" aria-label="Ring of places" role="region"></div>
-<a id="more" href="#about">Explore below</a>
+<a id="more" href="#about" data-vi="Khám phá bên dưới">Explore below</a>
 <div id="hero" aria-hidden="true"></div>
 <main id="land">
 
 <section class="band about" id="about" aria-labelledby="h-about">
   <svg class="link l" viewBox="0 0 1000 110" preserveAspectRatio="none" aria-hidden="true"><path d="M920 0 C 920 70, 80 30, 80 110"/></svg>
   <div class="center">
-    <span class="lab">About</span>
-    <h2 id="h-about">Hanoi, with a student who lives here</h2>
-    <p class="lead2">Cultural Companion connects travellers with language students in Hanoi. You walk together for 2.5 to 3 hours through alleys, markets and street food, in English, Korean, Chinese or Japanese.</p>
+    <span class="lab" data-vi="Giới thiệu">About</span>
+    <h2 id="h-about" data-vi="Hà Nội, cùng một sinh viên sống ở đây">Hanoi, with a student who lives here</h2>
+    <p class="lead2" data-vi="Cultural Companion kết nối du khách với sinh viên ngoại ngữ ở Hà Nội. Hai bên cùng dạo 2,5 đến 3 giờ qua ngõ nhỏ, chợ và ẩm thực đường phố, bằng tiếng Anh, Hàn, Trung hoặc Nhật.">Cultural Companion connects travellers with language students in Hanoi. You walk together for 2.5 to 3 hours through alleys, markets and street food, in English, Korean, Chinese or Japanese.</p>
   </div>
   <div class="values">
-    <article><svg class="ico"><use href="#s-compass"/></svg><h3>Easy to connect</h3><p>See each companion's profile, languages and free times, then pick the one who suits you.</p></article>
-    <article><svg class="ico"><use href="#s-bowl"/></svg><h3>Real local life</h3><p>Stories, places and everyday food, close to how people in Hanoi actually live.</p></article>
-    <article><svg class="ico"><use href="#s-steps"/></svg><h3>Learning both ways</h3><p>You get a local friend, and students practise their languages in real conversation.</p></article>
+    <article><svg class="ico"><use href="#s-compass"/></svg><h3 data-vi="Kết nối dễ dàng">Easy to connect</h3><p data-vi="Xem hồ sơ, ngôn ngữ và lịch rảnh của từng người đồng hành, rồi chọn người phù hợp với bạn.">See each companion's profile, languages and free times, then pick the one who suits you.</p></article>
+    <article><svg class="ico"><use href="#s-bowl"/></svg><h3 data-vi="Đời sống bản địa thật">Real local life</h3><p data-vi="Những câu chuyện, địa điểm và món ăn thường ngày, gần với cách người Hà Nội thực sự sống.">Stories, places and everyday food, close to how people in Hanoi actually live.</p></article>
+    <article><svg class="ico"><use href="#s-steps"/></svg><h3 data-vi="Học hỏi hai chiều">Learning both ways</h3><p data-vi="Bạn có một người bạn bản địa, còn sinh viên được luyện ngoại ngữ qua giao tiếp thật.">You get a local friend, and students practise their languages in real conversation.</p></article>
   </div>
-  <p class="fine center">A learning project by Group 114, students at the University of Languages and International Studies (ULIS), VNU Hanoi. It is not an official service of the university.</p>
+  <p class="fine center" data-vi="Dự án học tập của Nhóm 114, sinh viên Trường Đại học Ngoại ngữ (ULIS), ĐHQG Hà Nội. Đây không phải dịch vụ chính thức của nhà trường.">A learning project by Group 114, students at the University of Languages and International Studies (ULIS), VNU Hanoi. It is not an official service of the university.</p>
   <svg class="st float f2 deco d1" aria-hidden="true"><use href="#s-hat"/></svg>
   <svg class="st float f3 deco d2" aria-hidden="true"><use href="#s-lantern"/></svg>
 </section>
@@ -577,19 +605,19 @@ body.intro #nums,body.intro #cap,body.intro #more,body.intro #thumbs,body.intro 
 <section class="band why" id="why" aria-labelledby="h-why">
   <div class="why-grid">
     <div>
-      <span class="lab">Why we started</span>
-      <h2 id="h-why">Students need real conversations</h2>
-      <p class="cp">In October 2026 we asked 81 ULIS students from every faculty how they practise. They have the languages, but few chances to use them outside class.</p>
-      <p class="cp">Travellers who plan their own trips want local culture at a fair price. Commercial tours can be expensive and free walking tours keep to fixed routes. Student guiding happens in scattered Facebook posts and emails, with no single place to compare profiles, languages and free times. This page is that place.</p>
-      <p class="fine">Source: ULIS student survey by Group 114, October 2026, more than one answer allowed. What travellers want is still an assumption we will test during the trial.</p>
+      <span class="lab" data-vi="Vì sao chúng mình bắt đầu">Why we started</span>
+      <h2 id="h-why" data-vi="Sinh viên cần những cuộc trò chuyện thật">Students need real conversations</h2>
+      <p class="cp" data-vi="Tháng 10/2026, chúng mình khảo sát 81 sinh viên ULIS ở mọi khoa về cách các bạn luyện ngoại ngữ. Các bạn giỏi ngoại ngữ nhưng ít cơ hội dùng nó ngoài lớp học.">In October 2026 we asked 81 ULIS students from every faculty how they practise. They have the languages, but few chances to use them outside class.</p>
+      <p class="cp" data-vi="Du khách tự túc muốn trải nghiệm văn hóa địa phương với chi phí hợp lý. Tour thương mại có thể đắt, còn tour đi bộ miễn phí thường theo lộ trình cố định. Việc sinh viên dẫn tour hiện rải rác qua Facebook và email, chưa có nơi nào để so sánh hồ sơ, ngôn ngữ và lịch rảnh. Trang này chính là nơi đó.">Travellers who plan their own trips want local culture at a fair price. Commercial tours can be expensive and free walking tours keep to fixed routes. Student guiding happens in scattered Facebook posts and emails, with no single place to compare profiles, languages and free times. This page is that place.</p>
+      <p class="fine" data-vi="Nguồn: khảo sát sinh viên ULIS do Nhóm 114 thực hiện, tháng 10/2026, cho phép chọn nhiều đáp án. Nhu cầu của du khách vẫn là giả thuyết sẽ được kiểm chứng trong giai đoạn thử nghiệm.">Source: ULIS student survey by Group 114, October 2026, more than one answer allowed. What travellers want is still an assumption we will test during the trial.</p>
     </div>
     <div class="stats">
-      <div><b>69.1%</b><span>speak slowly because they translate in their head</span></div>
-      <div><b>77.8%</b><span>practise mostly in class, only 18.5% in language clubs</span></div>
-      <div><b>60.5%</b><span>rarely or never talk with native speakers or travellers</span></div>
-      <div><b>86.4%</b><span>want proper training and a certificate first</span></div>
-      <div><b>64.2%</b><span>like the chance to earn some extra income</span></div>
-      <div><b>96.3%</b><span>would join (45.7%) or are thinking about it (50.6%)</span></div>
+      <div><b>69.1%</b><span data-vi="nói chậm vì phải dịch trong đầu">speak slowly because they translate in their head</span></div>
+      <div><b>77.8%</b><span data-vi="chủ yếu luyện trên lớp, chỉ 18,5% tham gia CLB ngoại ngữ">practise mostly in class, only 18.5% in language clubs</span></div>
+      <div><b>60.5%</b><span data-vi="hiếm khi hoặc chưa từng nói chuyện với người bản xứ, khách quốc tế">rarely or never talk with native speakers or travellers</span></div>
+      <div><b>86.4%</b><span data-vi="muốn được tập huấn bài bản và có chứng nhận">want proper training and a certificate first</span></div>
+      <div><b>64.2%</b><span data-vi="thích cơ hội có thêm thu nhập">like the chance to earn some extra income</span></div>
+      <div><b>96.3%</b><span data-vi="chắc chắn tham gia (45,7%) hoặc đang cân nhắc (50,6%)">would join (45.7%) or are thinking about it (50.6%)</span></div>
     </div>
   </div>
 </section>
@@ -597,12 +625,12 @@ body.intro #nums,body.intro #cap,body.intro #more,body.intro #thumbs,body.intro 
 <section class="band routes" id="routes" aria-labelledby="h-routes">
   <svg class="link r" viewBox="0 0 1000 110" preserveAspectRatio="none" aria-hidden="true"><path d="M80 0 C 80 70, 920 30, 920 110"/></svg>
   <div class="center">
-    <span class="lab">Routes</span>
-    <h2 id="h-routes">Two walks on the map</h2>
-    <p class="lead2">Pick a route, then tap a pin to see what happens at each stop.</p>
+    <span class="lab" data-vi="Tuyến đi">Routes</span>
+    <h2 id="h-routes" data-vi="Hai tuyến đi trên bản đồ">Two walks on the map</h2>
+    <p class="lead2" data-vi="Chọn một tuyến, rồi bấm vào ghim để xem mỗi điểm dừng có gì.">Pick a route, then tap a pin to see what happens at each stop.</p>
     <div class="tabs" role="tablist" aria-label="Routes">
-      <button class="tab" role="tab" type="button" data-r="cg" aria-selected="true">Cầu Giấy alleys</button>
-      <button class="tab" role="tab" type="button" data-r="oq" aria-selected="false">Old Quarter</button>
+      <button class="tab" role="tab" type="button" data-r="cg" aria-selected="true" data-vi="Ngõ ngách Cầu Giấy">Cầu Giấy alleys</button>
+      <button class="tab" role="tab" type="button" data-r="oq" aria-selected="false" data-vi="Phố Cổ">Old Quarter</button>
     </div>
   </div>
   <div class="map-grid">
@@ -616,41 +644,41 @@ body.intro #nums,body.intro #cap,body.intro #more,body.intro #thumbs,body.intro 
       <h3 id="rName"></h3>
       <dl class="kv" id="rFacts"></dl>
       <p class="cp" id="rText"></p>
-      <div class="stop" id="stop" aria-live="polite"><p class="fine">Tap a numbered pin on the map to see the stop.</p></div>
+      <div class="stop" id="stop" aria-live="polite"><p class="fine" data-vi="Bấm vào một ghim có số trên bản đồ để xem điểm dừng.">Tap a numbered pin on the map to see the stop.</p></div>
     </aside>
   </div>
-  <p class="cp center later"><b>Coming later:</b> craft villages and other parts of Hanoi, once guests and students have reviewed the first walks.</p>
+  <p class="cp center later" data-vi="&lt;b&gt;Sắp mở:&lt;/b&gt; tuyến làng nghề và những khu vực khác của Hà Nội, sau khi có phản hồi từ khách và sinh viên về những chuyến đầu tiên."><b>Coming later:</b> craft villages and other parts of Hanoi, once guests and students have reviewed the first walks.</p>
 </section>
 
 <section class="band find-band" id="find" aria-labelledby="h-find">
   <div class="find">
-    <span class="lab">Find your companion</span>
-    <h2 id="h-find" style="max-width:none">Choose who walks with you</h2>
-    <p class="cp" style="margin-top:16px">Filter by language, route and day, look at each student's profile, then pick a companion and send your request. It should take under two minutes.</p>
+    <span class="lab" data-vi="Tìm người đồng hành">Find your companion</span>
+    <h2 id="h-find" style="max-width:none" data-vi="Chọn người đi cùng bạn">Choose who walks with you</h2>
+    <p class="cp" style="margin-top:16px" data-vi="Lọc theo ngôn ngữ, tuyến và ngày, xem hồ sơ từng bạn sinh viên, rồi chọn người đồng hành và gửi yêu cầu. Chỉ mất chưa đến hai phút.">Filter by language, route and day, look at each student's profile, then pick a companion and send your request. It should take under two minutes.</p>
     <div class="filters">
-      <div><span class="lab" style="margin:0">Language</span><div class="chips" data-f="lang"><button class="chip" type="button" data-v="" aria-pressed="true">Any</button><button class="chip" type="button" data-v="English" aria-pressed="false">English</button><button class="chip" type="button" data-v="Korean" aria-pressed="false">Korean</button><button class="chip" type="button" data-v="Chinese" aria-pressed="false">Chinese</button><button class="chip" type="button" data-v="Japanese" aria-pressed="false">Japanese</button></div></div>
-      <div><span class="lab" style="margin:0">Route</span><div class="chips" data-f="route"><button class="chip" type="button" data-v="" aria-pressed="true">Any</button><button class="chip" type="button" data-v="cg" aria-pressed="false">Cầu Giấy</button><button class="chip" type="button" data-v="oq" aria-pressed="false">Old Quarter</button></div></div>
-      <div><span class="lab" style="margin:0">Free on</span><div class="chips" data-f="day"><button class="chip" type="button" data-v="" aria-pressed="true">Any day</button><button class="chip" type="button" data-v="wk" aria-pressed="false">Weekday evenings</button><button class="chip" type="button" data-v="sat" aria-pressed="false">Saturday</button><button class="chip" type="button" data-v="sun" aria-pressed="false">Sunday</button></div></div>
+      <div><span class="lab" style="margin:0" data-vi="Ngôn ngữ">Language</span><div class="chips" data-f="lang"><button class="chip" type="button" data-v="" aria-pressed="true" data-vi="Tất cả">Any</button><button class="chip" type="button" data-v="English" aria-pressed="false" data-vi="Tiếng Anh">English</button><button class="chip" type="button" data-v="Korean" aria-pressed="false" data-vi="Tiếng Hàn">Korean</button><button class="chip" type="button" data-v="Chinese" aria-pressed="false" data-vi="Tiếng Trung">Chinese</button><button class="chip" type="button" data-v="Japanese" aria-pressed="false" data-vi="Tiếng Nhật">Japanese</button></div></div>
+      <div><span class="lab" style="margin:0" data-vi="Tuyến">Route</span><div class="chips" data-f="route"><button class="chip" type="button" data-v="" aria-pressed="true" data-vi="Tất cả">Any</button><button class="chip" type="button" data-v="cg" aria-pressed="false">Cầu Giấy</button><button class="chip" type="button" data-v="oq" aria-pressed="false" data-vi="Phố Cổ">Old Quarter</button></div></div>
+      <div><span class="lab" style="margin:0" data-vi="Rảnh vào">Free on</span><div class="chips" data-f="day"><button class="chip" type="button" data-v="" aria-pressed="true" data-vi="Ngày bất kỳ">Any day</button><button class="chip" type="button" data-v="wk" aria-pressed="false" data-vi="Tối trong tuần">Weekday evenings</button><button class="chip" type="button" data-v="sat" aria-pressed="false" data-vi="Thứ Bảy">Saturday</button><button class="chip" type="button" data-v="sun" aria-pressed="false" data-vi="Chủ Nhật">Sunday</button></div></div>
     </div>
     <div class="fgrid">
       <div>
         <div class="plist" id="plist" aria-live="polite"></div>
-        <p class="fine" style="margin-top:16px">These are sample profiles to show how the page works. The first real companions are announced when the site launches, 1 to 7 December 2026, after selection and training.</p>
+        <p class="fine" style="margin-top:16px" data-vi="Đây là hồ sơ mẫu để minh họa cách trang hoạt động. Những người đồng hành đầu tiên sẽ được công bố khi website ra mắt (1 đến 7/12/2026), sau khi tuyển chọn và tập huấn.">These are sample profiles to show how the page works. The first real companions are announced when the site launches, 1 to 7 December 2026, after selection and training.</p>
       </div>
       <form class="book" id="book" novalidate>
         <h3 id="bTitle">Any companion</h3>
         <p class="fine" id="bSub">We match you with a student who speaks your language.</p>
         <div class="bf">
-          <label class="full"><span>Route</span><select id="fRoute"></select></label>
-          <label><span>Language</span><select id="fLang"></select></label>
-          <label><span>Guests</span><select id="fN"><option>1</option><option selected>2</option><option>3</option><option>4</option></select></label>
-          <label><span>Date</span><input type="date" id="fDate" required></label>
-          <label><span>Start</span><select id="fTime"><option value="08:30">Morning, 08:30</option><option value="14:00">Afternoon, 14:00</option><option value="17:30">Evening, 17:30</option></select></label>
-          <label><span>Your name</span><input id="fName" autocomplete="name" required></label>
+          <label class="full"><span data-vi="Tuyến">Route</span><select id="fRoute"></select></label>
+          <label><span data-vi="Ngôn ngữ">Language</span><select id="fLang"></select></label>
+          <label><span data-vi="Số khách">Guests</span><select id="fN"><option>1</option><option selected>2</option><option>3</option><option>4</option></select></label>
+          <label><span data-vi="Ngày">Date</span><input type="date" id="fDate" required></label>
+          <label><span data-vi="Giờ bắt đầu">Start</span><select id="fTime"><option value="08:30" data-vi="Sáng, 08:30">Morning, 08:30</option><option value="14:00" data-vi="Chiều, 14:00">Afternoon, 14:00</option><option value="17:30" data-vi="Chiều tối, 17:30">Evening, 17:30</option></select></label>
+          <label><span data-vi="Tên của bạn">Your name</span><input id="fName" autocomplete="name" required></label>
           <label><span>Email</span><input id="fMail" type="email" autocomplete="email" required></label>
-          <label class="full"><span>Anything we should know</span><textarea id="fNote" rows="2"></textarea></label>
-          <div class="sum"><dl class="kv"><dt>Walk</dt><dd id="sWalk"></dd><dt>Length</dt><dd>2.5 to 3 hours</dd><dt>Fee</dt><dd id="sFee"></dd><dt>Extras</dt><dd>Food, drinks and tickets paid on the spot</dd></dl></div>
-          <button class="cta" type="submit">Send my request</button>
+          <label class="full"><span data-vi="Bạn muốn dặn thêm điều gì">Anything we should know</span><textarea id="fNote" rows="2"></textarea></label>
+          <div class="sum"><dl class="kv"><dt data-vi="Chuyến đi">Walk</dt><dd id="sWalk"></dd><dt data-vi="Thời lượng">Length</dt><dd data-vi="2,5 đến 3 giờ">2.5 to 3 hours</dd><dt data-vi="Phí">Fee</dt><dd id="sFee"></dd><dt data-vi="Chi phí khác">Extras</dt><dd data-vi="Ăn uống và vé trả tại chỗ">Food, drinks and tickets paid on the spot</dd></dl></div>
+          <button class="cta" type="submit" data-vi="Gửi yêu cầu">Send my request</button>
           <p class="fine full" id="bMsg">Nothing to pay now. The button opens a ready-written email to culturalcompanion@gmail.com; we reply within 24 hours to confirm the meeting point, time and fee.</p>
         </div>
       </form>
@@ -661,21 +689,21 @@ body.intro #nums,body.intro #cap,body.intro #more,body.intro #thumbs,body.intro 
 <section class="band how" id="how" aria-labelledby="h-how">
   <svg class="link l" viewBox="0 0 1000 110" preserveAspectRatio="none" aria-hidden="true"><path d="M920 0 C 920 70, 80 30, 80 110"/></svg>
   <div class="center">
-    <span class="lab">How it works</span>
-    <h2 id="h-how">The road from a request to a walk</h2>
+    <span class="lab" data-vi="Cách hoạt động">How it works</span>
+    <h2 id="h-how" data-vi="Hành trình từ yêu cầu đến chuyến đi">The road from a request to a walk</h2>
   </div>
   <div class="roadmap">
     <svg class="road-v" viewBox="0 0 200 1000" preserveAspectRatio="none" aria-hidden="true"><path class="bed" d="M100 0 C 20 120, 180 220, 100 330 S 20 560, 100 670 S 180 880, 100 1000"/><path class="line" id="roadLine" d="M100 0 C 20 120, 180 220, 100 330 S 20 560, 100 670 S 180 880, 100 1000"/></svg>
-    <p class="leg">For students</p>
-    <article class="cp-l"><b class="num">1</b><h3>Students apply</h3><p>ULIS students fill in an online form with their major, languages and level, experience and free times.</p></article>
-    <article class="cp-r"><b class="num">2</b><h3>We choose</h3><p>From about 40 applications we choose 25 to 30 students for language, communication, attitude and reliability.</p></article>
-    <article class="cp-l"><b class="num">3</b><h3>We train</h3><p>Talking with travellers, presenting local culture, planning a walk, handling problems and staying safe.</p></article>
-    <p class="leg">For travellers</p>
-    <article class="cp-r"><b class="num">4</b><h3>You look around</h3><p>On this page you see profiles, languages, routes, how long a walk takes and what it costs.</p></article>
-    <article class="cp-l"><b class="num">5</b><h3>You send a request</h3><p>Route, number of guests, date and time, language and anything special, all in one form.</p></article>
-    <article class="cp-r"><b class="num">6</b><h3>We confirm</h3><p>We check the student's schedule and agree the time, meeting point, plan and fee with you both.</p></article>
-    <article class="cp-l"><b class="num">7</b><h3>You walk</h3><p>Meet at the agreed spot and explore. Someone from the team can be reached the whole time.</p></article>
-    <article class="cp-r"><b class="num">8</b><h3>You tell us</h3><p>After the walk you are invited to leave honest feedback, which helps us improve the next one.</p></article>
+    <p class="leg" data-vi="Dành cho sinh viên">For students</p>
+    <article class="cp-l"><b class="num">1</b><h3 data-vi="Sinh viên đăng ký">Students apply</h3><p data-vi="Sinh viên ULIS điền biểu mẫu trực tuyến: chuyên ngành, ngoại ngữ và trình độ, kinh nghiệm và lịch rảnh.">ULIS students fill in an online form with their major, languages and level, experience and free times.</p></article>
+    <article class="cp-r"><b class="num">2</b><h3 data-vi="Chúng mình tuyển chọn">We choose</h3><p data-vi="Từ khoảng 40 hồ sơ, chúng mình chọn 25 đến 30 bạn dựa trên ngoại ngữ, giao tiếp, thái độ và tinh thần trách nhiệm.">From about 40 applications we choose 25 to 30 students for language, communication, attitude and reliability.</p></article>
+    <article class="cp-l"><b class="num">3</b><h3 data-vi="Chúng mình tập huấn">We train</h3><p data-vi="Giao tiếp với khách quốc tế, giới thiệu văn hóa địa phương, lên lịch trình, xử lý tình huống và đảm bảo an toàn.">Talking with travellers, presenting local culture, planning a walk, handling problems and staying safe.</p></article>
+    <p class="leg" data-vi="Dành cho du khách">For travellers</p>
+    <article class="cp-r"><b class="num">4</b><h3 data-vi="Bạn tìm hiểu">You look around</h3><p data-vi="Trên trang này bạn xem hồ sơ, ngôn ngữ, tuyến đi, thời lượng và chi phí dự kiến.">On this page you see profiles, languages, routes, how long a walk takes and what it costs.</p></article>
+    <article class="cp-l"><b class="num">5</b><h3 data-vi="Bạn gửi yêu cầu">You send a request</h3><p data-vi="Tuyến đi, số khách, ngày giờ, ngôn ngữ và yêu cầu riêng, tất cả trong một biểu mẫu.">Route, number of guests, date and time, language and anything special, all in one form.</p></article>
+    <article class="cp-r"><b class="num">6</b><h3 data-vi="Chúng mình xác nhận">We confirm</h3><p data-vi="Chúng mình kiểm tra lịch của sinh viên và thống nhất thời gian, điểm hẹn, nội dung và mức phí với cả hai bên.">We check the student's schedule and agree the time, meeting point, plan and fee with you both.</p></article>
+    <article class="cp-l"><b class="num">7</b><h3 data-vi="Cùng khám phá">You walk</h3><p data-vi="Gặp nhau ở điểm hẹn và bắt đầu khám phá. Nhóm dự án luôn giữ liên lạc trong suốt chuyến đi.">Meet at the agreed spot and explore. Someone from the team can be reached the whole time.</p></article>
+    <article class="cp-r"><b class="num">8</b><h3 data-vi="Bạn chia sẻ cảm nhận">You tell us</h3><p data-vi="Sau chuyến đi, bạn được mời gửi phản hồi trung thực để chúng mình làm tốt hơn ở lần sau.">After the walk you are invited to leave honest feedback, which helps us improve the next one.</p></article>
     <svg class="st float f2 h1s" aria-hidden="true"><use href="#s-steps"/></svg>
     <svg class="st float f3 h2s" aria-hidden="true"><use href="#s-pin"/></svg>
   </div>
@@ -686,21 +714,20 @@ body.intro #nums,body.intro #cap,body.intro #more,body.intro #thumbs,body.intro 
   <div class="price-grid">
     <figure class="pic"><img src="assets/vietnam-hanoi-life-on-the-streets-of.jpg" alt="Everyday life on a Hanoi street" loading="lazy" width="1920" height="1280"><svg class="st float f1 p1" aria-hidden="true"><use href="#s-bowl"/></svg></figure>
     <div class="price-card">
-      <span class="lab">Prices and rules</span>
-      <h2 id="h-prices">What it costs, and how it runs</h2>
-      <p class="big-price">300,000 to 450,000 VND <small>per walk, for the whole group</small></p>
+      <span class="lab" data-vi="Chi phí và quy định">Prices and rules</span>
+      <h2 id="h-prices" data-vi="Chi phí và cách vận hành">What it costs, and how it runs</h2>
+      <p class="big-price" data-vi="300.000 đến 450.000 đồng &lt;small&gt;mỗi chuyến, cho cả nhóm&lt;/small&gt;">300,000 to 450,000 VND <small>per walk, for the whole group</small></p>
       <dl class="kv">
-        <dt>Per person</dt><dd>About 75,000 to 112,500 VND in a group of four</dd>
-        <dt>Group</dt><dd>1 to 4 guests, one student companion</dd>
-        <dt>Length</dt><dd>2.5 to 3 hours</dd>
-        <dt>Not included</dt><dd>Food, drinks, entry tickets and transport, paid on the spot</dd>
-        <dt>Payment</dt><dd>Per walk, at a fee agreed before we confirm. Online payment comes later.</dd>
-        <dt>Who gets it</dt><dd>80% goes to the student, 20% to running the project</dd>
-        <dt>Cancelling</dt><dd>Tell us at least 24 hours before</dd>
-        <dt>If plans change</dt><dd>If your companion can't come, we offer another student with the same language, another date, or a refund</dd>
-        <dt>On the day</dt><dd>A named team member handles problems. In an emergency, call the emergency services first.</dd>
+        <dt data-vi="Mỗi người">Per person</dt><dd data-vi="Khoảng 75.000 đến 112.500 đồng nếu nhóm 4 người">About 75,000 to 112,500 VND in a group of four</dd>
+        <dt data-vi="Nhóm">Group</dt><dd data-vi="1 đến 4 khách, một sinh viên đồng hành">1 to 4 guests, one student companion</dd>
+        <dt data-vi="Thời lượng">Length</dt><dd data-vi="2,5 đến 3 giờ">2.5 to 3 hours</dd>
+        <dt data-vi="Chưa bao gồm">Not included</dt><dd data-vi="Ăn uống, vé tham quan và đi lại, trả tại chỗ">Food, drinks, entry tickets and transport, paid on the spot</dd>
+        <dt data-vi="Thanh toán">Payment</dt><dd data-vi="Theo từng chuyến, với mức phí thống nhất trước khi xác nhận. Thanh toán trực tuyến sẽ có sau.">Per walk, at a fee agreed before we confirm. Online payment comes later.</dd>
+        <dt data-vi="Hủy lịch">Cancelling</dt><dd data-vi="Báo cho chúng mình trước ít nhất 24 giờ">Tell us at least 24 hours before</dd>
+        <dt data-vi="Nếu có thay đổi">If plans change</dt><dd data-vi="Nếu người đồng hành không thể đến, chúng mình đề xuất bạn khác cùng ngôn ngữ, đổi ngày, hoặc hoàn tiền">If your companion can't come, we offer another student with the same language, another date, or a refund</dd>
+        <dt data-vi="Trong ngày đi">On the day</dt><dd data-vi="Có thành viên phụ trách xử lý sự cố. Khi khẩn cấp, hãy gọi cơ quan chức năng trước.">A named team member handles problems. In an emergency, call the emergency services first.</dd>
       </dl>
-      <p class="fine">These are prices for the trial period and may change afterwards.</p>
+      <p class="fine" data-vi="Đây là mức phí giai đoạn thử nghiệm và có thể điều chỉnh sau.">These are prices for the trial period and may change afterwards.</p>
     </div>
   </div>
 </section>
@@ -708,21 +735,21 @@ body.intro #nums,body.intro #cap,body.intro #more,body.intro #thumbs,body.intro 
 <section class="band join" id="join" aria-labelledby="h-join">
   <div class="join-grid">
     <div>
-      <span class="lab">For ULIS students</span>
-      <h2 id="h-join">Become a companion</h2>
-      <p class="lead2">Use your language with real people, show visitors the Hanoi you know, and earn from it.</p>
-      <a class="cta navy" href="mailto:culturalcompanion@gmail.com?subject=Companion%20application&body=Name%3A%0AMajor%20and%20year%3A%0ALanguages%20and%20level%3A%0AFree%20times%3A%0AExperience%20talking%20with%20travellers%3A%0A">Apply by email</a>
+      <span class="lab" data-vi="Dành cho sinh viên ULIS">For ULIS students</span>
+      <h2 id="h-join" data-vi="Trở thành người đồng hành">Become a companion</h2>
+      <p class="lead2" data-vi="Dùng ngoại ngữ với người thật, giới thiệu Hà Nội bạn biết cho du khách, và có thêm thu nhập.">Use your language with real people, show visitors the Hanoi you know, and earn from it.</p>
+      <a class="cta navy" href="mailto:culturalcompanion@gmail.com?subject=Companion%20application&body=Name%3A%0AMajor%20and%20year%3A%0ALanguages%20and%20level%3A%0AFree%20times%3A%0AExperience%20talking%20with%20travellers%3A%0A" data-vi="Đăng ký qua email">Apply by email</a>
     </div>
     <div class="join-card">
       <dl class="kv">
-        <dt>Languages</dt><dd>English, Korean, Chinese or Japanese</dd>
-        <dt>Time</dt><dd>2.5 to 3 hours a walk, at times you choose around classes</dd>
-        <dt>Pay</dt><dd>80% of the fee for each walk you complete</dd>
-        <dt>Training</dt><dd>Before your first walk, with a certificate from the project</dd>
-        <dt>First intake</dt><dd>15 to 22 November 2026</dd>
-        <dt>Second intake</dt><dd>8 to 14 December 2026, for languages and times still missing</dd>
+        <dt data-vi="Ngôn ngữ">Languages</dt><dd data-vi="Tiếng Anh, Hàn, Trung hoặc Nhật">English, Korean, Chinese or Japanese</dd>
+        <dt data-vi="Thời gian">Time</dt><dd data-vi="2,5 đến 3 giờ mỗi chuyến, vào lúc bạn chọn, không ảnh hưởng giờ học">2.5 to 3 hours a walk, at times you choose around classes</dd>
+        <dt data-vi="Thù lao">Pay</dt><dd data-vi="80% phí của mỗi chuyến bạn hoàn thành">80% of the fee for each walk you complete</dd>
+        <dt data-vi="Tập huấn">Training</dt><dd data-vi="Trước chuyến đầu tiên, có giấy xác nhận của dự án">Before your first walk, with a certificate from the project</dd>
+        <dt data-vi="Đợt tuyển 1">First intake</dt><dd data-vi="15 đến 22/11/2026">15 to 22 November 2026</dd>
+        <dt data-vi="Đợt tuyển 2">Second intake</dt><dd data-vi="8 đến 14/12/2026, bổ sung ngôn ngữ và khung giờ còn thiếu">8 to 14 December 2026, for languages and times still missing</dd>
       </dl>
-      <p class="fine">The certificate records our own training. It is not a tour guide card and does not replace the conditions in Vietnam's Law on Tourism.</p>
+      <p class="fine" data-vi="Giấy xác nhận chỉ ghi nhận việc hoàn thành tập huấn nội bộ, không phải thẻ hướng dẫn viên và không thay thế điều kiện hành nghề theo Luật Du lịch.">The certificate records our own training. It is not a tour guide card and does not replace the conditions in Vietnam's Law on Tourism.</p>
     </div>
   </div>
   <svg class="st float f1 deco d3" aria-hidden="true"><use href="#s-compass"/></svg>
@@ -731,31 +758,31 @@ body.intro #nums,body.intro #cap,body.intro #more,body.intro #thumbs,body.intro 
 <section class="band faq" id="faq" aria-labelledby="h-faq">
   <svg class="link l" viewBox="0 0 1000 110" preserveAspectRatio="none" aria-hidden="true"><path d="M920 0 C 920 70, 80 30, 80 110"/></svg>
   <div class="faq-in">
-    <div class="center"><span class="lab">Questions</span><h2 id="h-faq">Good to know</h2></div>
-    <details open><summary>Is my companion a licensed tour guide?</summary><p class="cp">No. Companions are students who walk with you for cultural exchange and help you get around. This is not a commercial, professional guiding service. We work within Vietnam's Law on Tourism No. 09/2017/QH14 and will review the legal side before growing.</p></details>
-    <details><summary>Is this run by the university?</summary><p class="cp">No. It is a learning project by Group 114, students at ULIS, VNU Hanoi.</p></details>
-    <details><summary>How fast will you reply?</summary><p class="cp">Within 24 hours. We match you with a student who speaks your language, then confirm the meeting point, time and fee.</p></details>
-    <details><summary>Can we change the route?</summary><p class="cp">Yes. There is no fixed schedule. Tell us what you like and your companion adjusts the route and the pace.</p></details>
-    <details><summary>What about safety?</summary><p class="cp">The meeting point, time, route and group size are agreed in advance, students are trained to handle problems, and a team member can be reached during every walk.</p></details>
-    <details><summary>How are my details and photos used?</summary><p class="cp">Only to arrange your walk, and only the project team can see them. We never pass them on, and we only publish photos, videos or comments with your permission.</p></details>
+    <div class="center"><span class="lab" data-vi="Câu hỏi">Questions</span><h2 id="h-faq" data-vi="Điều bạn nên biết">Good to know</h2></div>
+    <details open><summary data-vi="Người đồng hành có phải hướng dẫn viên có thẻ không?">Is my companion a licensed tour guide?</summary><p class="cp" data-vi="Không. Người đồng hành là sinh viên đi cùng bạn để giao lưu văn hóa và hỗ trợ trải nghiệm. Đây không phải dịch vụ hướng dẫn du lịch thương mại chuyên nghiệp. Dự án tham chiếu Luật Du lịch số 09/2017/QH14 và sẽ rà soát lại pháp lý trước khi mở rộng.">No. Companions are students who walk with you for cultural exchange and help you get around. This is not a commercial, professional guiding service. We work within Vietnam's Law on Tourism No. 09/2017/QH14 and will review the legal side before growing.</p></details>
+    <details><summary data-vi="Đây có phải dịch vụ của nhà trường không?">Is this run by the university?</summary><p class="cp" data-vi="Không. Đây là dự án học tập của Nhóm 114, sinh viên ULIS, ĐHQG Hà Nội.">No. It is a learning project by Group 114, students at ULIS, VNU Hanoi.</p></details>
+    <details><summary data-vi="Bao lâu thì có phản hồi?">How fast will you reply?</summary><p class="cp" data-vi="Trong vòng 24 giờ. Chúng mình ghép bạn với sinh viên nói ngôn ngữ của bạn, rồi xác nhận điểm hẹn, giờ và mức phí.">Within 24 hours. We match you with a student who speaks your language, then confirm the meeting point, time and fee.</p></details>
+    <details><summary data-vi="Có thể đổi lộ trình không?">Can we change the route?</summary><p class="cp" data-vi="Có. Không có lịch trình cố định. Hãy cho chúng mình biết sở thích, người đồng hành sẽ điều chỉnh lộ trình và nhịp đi.">Yes. There is no fixed schedule. Tell us what you like and your companion adjusts the route and the pace.</p></details>
+    <details><summary data-vi="An toàn thì sao?">What about safety?</summary><p class="cp" data-vi="Điểm hẹn, thời gian, tuyến đi và số người được thống nhất trước, sinh viên được tập huấn xử lý tình huống, và luôn có thành viên nhóm liên lạc được trong mỗi chuyến.">The meeting point, time, route and group size are agreed in advance, students are trained to handle problems, and a team member can be reached during every walk.</p></details>
+    <details><summary data-vi="Thông tin và hình ảnh của tôi được dùng thế nào?">How are my details and photos used?</summary><p class="cp" data-vi="Chỉ dùng để sắp xếp chuyến đi và chỉ nhóm dự án xem được. Chúng mình không chia sẻ cho bên thứ ba, và chỉ đăng ảnh, video hay nhận xét khi bạn đồng ý.">Only to arrange your walk, and only the project team can see them. We never pass them on, and we only publish photos, videos or comments with your permission.</p></details>
   </div>
 </section>
 
 <footer class="ft" id="contact" aria-labelledby="h-foot">
   <div class="ft-top">
-    <div class="ft-logos"><img src="assets/brand/logo-web-520.jpg" alt="Cultural Companion logo" width="120" height="120" loading="lazy"><img src="assets/brand/logo-ulis-220.png" alt="ULIS logo" width="96" height="100" loading="lazy"></div>
+    <div class="ft-logos"><img src="assets/brand/logo-full-light.png" alt="Cultural Companion logo" width="291" height="248" loading="lazy"></div>
     <div>
-      <span class="lab">Contact</span>
-      <h2 id="h-foot">Come walk with us</h2>
+      <span class="lab" data-vi="Liên hệ">Contact</span>
+      <h2 id="h-foot" data-vi="Cùng dạo phố với chúng mình">Come walk with us</h2>
       <dl class="kv">
         <dt>Email</dt><dd><a href="mailto:culturalcompanion@gmail.com">culturalcompanion@gmail.com</a></dd>
-        <dt>Where</dt><dd>Cầu Giấy, Hanoi</dd>
-        <dt>Team</dt><dd>Group 114, ULIS</dd>
+        <dt data-vi="Địa điểm">Where</dt><dd data-vi="Cầu Giấy, Hà Nội">Cầu Giấy, Hanoi</dd>
+        <dt data-vi="Nhóm">Team</dt><dd data-vi="Nhóm 114, ULIS">Group 114, ULIS</dd>
       </dl>
-      <a class="cta gold" href="#find">Book a walk</a>
+      <a class="cta gold" href="#find" data-vi="Đặt lịch">Book a walk</a>
     </div>
   </div>
-  <p class="fine credits">Photos via Wikimedia Commons unless noted: “Bridge Illuminated at Night, Hoan Kiem Lake” by Adam Jones (CC BY-SA 2.0); “Streets of central Hanoi 2” and “Life on the streets of Hanoi 2” by Vyacheslav Argenberg (CC BY 4.0); “Egg coffee in Hanoi” by Fabrizio Berloco (CC BY-SA 4.0); “Lime vendor bike” via rawpixel (CC0); “Bun-cha-hanoi” by Valentin Orange (CC BY-SA 4.0); “Banh cuon nhan thit” by Mai Truong (CC BY-SA 3.0); “Hanoi Temple of Literature” by Chuoibk (CC BY-SA 3.0); “Hanoi coffee shop” by Tri Nguyen via Flickr (CC BY 2.0); “Highnoon of Mme Thủy Iced Tea” by TungBeng.G586 (CC BY-SA 4.0); “Street Food vendors Soft crab Hanoi” by Célestine M.C. Leroy (CC BY-SA 2.0); “Hanoi Train Street (20250208)” by AnAwesomGuy (CC BY-SA 4.0); “A night market in Hanoi's Old Quarter” by thalling55 (CC BY 2.0); “Bat Trang pottery and ceramics village” by Vuong Tri Binh (CC BY-SA 4.0). The photos show Hanoi, not the project's own walks.</p>
+  <details class="credits"><summary data-vi="Nguồn ảnh">Photo credits</summary><p class="fine">Photos via Wikimedia Commons unless noted: “Bridge Illuminated at Night, Hoan Kiem Lake” by Adam Jones (CC BY-SA 2.0); “Streets of central Hanoi 2” and “Life on the streets of Hanoi 2” by Vyacheslav Argenberg (CC BY 4.0); “Egg coffee in Hanoi” by Fabrizio Berloco (CC BY-SA 4.0); “Lime vendor bike” via rawpixel (CC0); “Bun-cha-hanoi” by Valentin Orange (CC BY-SA 4.0); “Banh cuon nhan thit” by Mai Truong (CC BY-SA 3.0); “Hanoi Temple of Literature” by Chuoibk (CC BY-SA 3.0); “Hanoi coffee shop” by Tri Nguyen via Flickr (CC BY 2.0); “Highnoon of Mme Thủy Iced Tea” by TungBeng.G586 (CC BY-SA 4.0); “Street Food vendors Soft crab Hanoi” by Célestine M.C. Leroy (CC BY-SA 2.0); “Hanoi Train Street (20250208)” by AnAwesomGuy (CC BY-SA 4.0); “A night market in Hanoi's Old Quarter” by thalling55 (CC BY 2.0); “Bat Trang pottery and ceramics village” by Vuong Tri Binh (CC BY-SA 4.0). The photos show Hanoi, not the project's own walks.</p></details>
   <p class="big" id="bigName" aria-hidden="true">Cultural Companion</p>
 </footer>
 </main>
@@ -801,6 +828,19 @@ const tv=(w,now)=>w.from+(w.to-w.from)*w.ease(clamp((now-w.start)/w.d));
 const hex=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255);
 
 /* ---------- data ---------- */
+const TVI=[{"title": "Về chúng tôi", "facts": [["Dự án", "Cultural Companion"], ["Nhóm", "Nhóm 114, sinh viên ULIS"], ["Nơi", "Cầu Giấy, Hà Nội"], ["Tính chất", "Dự án sinh viên, không phải dịch vụ của trường"]], "note": ["Local footprints, global connections.", "Sinh viên ngoại ngữ đưa bạn đi qua", "một Hà Nội mà lịch trình tour bỏ qua."]}, {"title": "Phố cổ", "facts": [["Tuyến", "Phố Cổ: ẩm thực và văn hóa"], ["Thời lượng", "2,5 đến 3 giờ"], ["Số khách", "1 đến 4 người mỗi chuyến"], ["Phí", "300.000 đến 450.000 đồng mỗi nhóm"]], "note": ["36 phố phường, mỗi phố từng mang", "tên một nghề buôn bán xưa,", "đi chậm, mỗi góc phố một câu chuyện."]}, {"title": "Cà phê trong ngõ", "facts": [["Tuyến", "Phố Cổ: ẩm thực và văn hóa"], ["Bắt đầu", "08:30"], ["Điểm dừng", "Cà phê trứng trong quán nhỏ"], ["Ngôn ngữ", "Anh, Hàn, Trung, Nhật"]], "note": ["Gặp người đồng hành ở quán cà phê", "nằm sâu trong ngõ, thử cà phê trứng", "và nghe chuyện khu phố cổ ra đời."]}, {"title": "Chợ dân sinh", "facts": [["Tuyến", "Phố Cổ: ẩm thực và văn hóa"], ["Khoảng", "09:30"], ["Điểm dừng", "Một khu chợ dân sinh"], ["Học", "Vài câu tiếng Việt"]], "note": ["Đi qua những sạp rau, trái cây, cá", "buổi sáng, và học cách hỏi", "“Bao nhiêu tiền?”"]}, {"title": "Bún chả", "facts": [["Tuyến", "Phố Cổ: ẩm thực và văn hóa"], ["Khoảng", "10:00"], ["Điểm dừng", "Bún chả ở quán người dân hay ăn"], ["Ăn uống", "Trả tại quán"]], "note": ["Thịt nướng, bún và rau thơm ở một", "quán gia đình, kèm câu chuyện món ăn", "và cách người Hà Nội ăn cùng nhau."]}, {"title": "Bánh cuốn", "facts": [["Tuyến", "Phố Cổ: ẩm thực và văn hóa"], ["Khoảng", "10:00, thay cho bún chả"], ["Điểm dừng", "Bánh cuốn tráng tại chỗ"], ["Ăn uống", "Trả tại quán"]], "note": ["Lớp bánh mỏng được tráng và cuốn", "ngay trước mặt, món sáng quen thuộc", "của Hà Nội qua nhiều thế hệ."]}, {"title": "Thăm đền", "facts": [["Tuyến", "Phố Cổ: ẩm thực và văn hóa"], ["Khoảng", "10:45"], ["Điểm dừng", "Ngôi đền nhỏ giữa khu dân cư"], ["Trò chuyện", "Đời sống và thói quen địa phương"]], "note": ["Ghé một ngôi đền nhỏ nằm giữa", "khu dân cư và trò chuyện về đời sống,", "văn hóa, thói quen của người Việt."]}, {"title": "Quán cà phê sinh viên", "facts": [["Tuyến", "Ngõ ngách Cầu Giấy: đời sống sinh viên"], ["Thời lượng", "2,5 đến 3 giờ"], ["Điểm dừng", "Quán sinh viên hay ngồi học"], ["Số khách", "1 đến 4 người mỗi chuyến"]], "note": ["Bắt đầu ở nơi sinh viên ngoại ngữ", "hay gặp nhau sau giờ học, trong ngõ", "Cầu Giấy, xa bản đồ du lịch quen thuộc."]}, {"title": "Trà đá", "facts": [["Tuyến", "Ngõ ngách Cầu Giấy: đời sống sinh viên"], ["Điểm dừng", "Trà đá ghế nhựa"], ["Trò chuyện", "Học hành, công việc, thành phố"], ["Phí", "300.000 đến 450.000 đồng mỗi nhóm"]], "note": ["Ngồi vỉa hè uống trà đá như sinh viên", "vẫn làm giữa các tiết học, và hỏi", "bất cứ điều gì bạn muốn về Hà Nội."]}, {"title": "Quà vặt đường phố", "facts": [["Tuyến", "Ngõ ngách Cầu Giấy: đời sống sinh viên"], ["Điểm dừng", "Hàng quán và chợ quanh khu"], ["Ăn uống", "Trả tại quán"], ["Số khách", "1 đến 4 người mỗi chuyến"]], "note": ["Nếm những món rẻ mà ngon sinh viên", "ăn hằng ngày, ở những hàng quán", "hàng xóm tin tưởng nhiều năm."]}, {"title": "Người đồng hành", "facts": [["Ngôn ngữ", "Anh, Hàn, Trung, Nhật"], ["Tuyển chọn", "25 đến 30 từ khoảng 40 hồ sơ"], ["Tập huấn", "Trước chuyến đầu tiên"], ["Vai trò", "Người đồng hành, không phải hướng dẫn viên có thẻ"]], "note": ["Sinh viên ngoại ngữ do dự án tuyển", "và tập huấn. Tập huấn là nội bộ,", "không phải thẻ hướng dẫn viên du lịch."]}, {"title": "Cách đặt lịch", "facts": [["Trước tiên", "Xem tuyến và hồ sơ"], ["Tiếp theo", "Chọn tuyến, ngày và giờ"], ["Gửi", "Bấm Đặt lịch ở góc trên"], ["Phản hồi", "Trong vòng 24 giờ"]], "note": ["Cho chúng mình biết ngày, số khách,", "ngôn ngữ, chúng mình sẽ ghép bạn với", "sinh viên phù hợp và hẹn điểm gặp."]}, {"title": "Chi phí", "facts": [["Phí", "300.000 đến 450.000 đồng"], ["Cho", "Cả nhóm, 1 đến 4 khách"], ["Chi phí khác", "Ăn uống, vé, đi lại"], ["Hủy lịch", "Báo trước 24 giờ"]], "note": ["Thống nhất trước khi xác nhận,", "trả theo từng chuyến. Phí tính cho", "cả nhóm, không tính theo người."]}, {"title": "Làng nghề", "facts": [["Trạng thái", "Sắp mở"], ["Khi nào", "Sau phản hồi từ những chuyến đầu"], ["Đang mở", "Cầu Giấy và Phố Cổ"], ["Thời lượng", "2,5 đến 3 giờ"]], "note": ["Sau những chuyến đầu tiên, nhóm dự", "định thêm tuyến làng nghề và những", "góc khác của Hà Nội vào vòng ảnh."]}];
+const MAPVI={"cg": {"name": "Ngõ ngách Cầu Giấy: đời sống sinh viên", "facts": [["Thời lượng", "2,5 đến 3 giờ"], ["Khu vực", "Cầu Giấy, quanh khu sinh viên"], ["Ngôn ngữ", "Tiếng Anh, Hàn, Trung hoặc Nhật"], ["Số khách", "1 đến 4 người mỗi chuyến"], ["Phí", "300.000 đến 450.000 đồng mỗi nhóm"]], "text": "Xem sinh viên Hà Nội sống thế nào, nếm món ăn hằng ngày của các bạn và ngồi trà đá ghế nhựa.", "short": ["Quán cà phê", "Chợ", "Quán sinh viên", "Trà đá"], "areas": [["Cầu Giấy", 90, 70], ["Đường Xuân Thủy", 520, 470]], "stops": [["Bắt đầu", "Quán cà phê sinh viên hay gặp nhau", "Bắt đầu ở nơi sinh viên ngoại ngữ gặp nhau sau giờ học, xa bản đồ du lịch quen thuộc."], ["Khoảng 40 phút", "Chợ dân sinh trong khu", "Rau, trái cây, đồ khô: cách khu phố đi chợ mỗi ngày."], ["Khoảng 1 giờ 20", "Quán sinh viên hay ăn", "Những món rẻ mà ngon sinh viên ăn hằng ngày, ở hàng quán hàng xóm tin tưởng."], ["Khoảng 2 giờ", "Trà đá ghế nhựa", "Ngồi vỉa hè với ly trà đá và hỏi bất cứ điều gì bạn muốn về Hà Nội."]]}, "oq": {"name": "Phố Cổ: ẩm thực và văn hóa", "facts": [["Thời lượng", "2,5 đến 3 giờ"], ["Khu vực", "36 phố phường, hàng quán, chợ, một ngôi đền nhỏ"], ["Ngôn ngữ", "Tiếng Anh, Hàn, Trung hoặc Nhật"], ["Số khách", "1 đến 4 người mỗi chuyến"], ["Phí", "300.000 đến 450.000 đồng mỗi nhóm"]], "text": "Một buổi sáng ở Phố Cổ. Không có lịch trình cố định: lộ trình và nhịp đi thay đổi theo bạn.", "short": ["Cà phê trứng", "Chợ", "Bún chả", "Đền"], "areas": [["Phố Cổ", 80, 70], ["Hồ Hoàn Kiếm", 560, 470]], "stops": [["08:30", "Cà phê trong ngõ và chuyện Phố Cổ", "Gặp người đồng hành ở quán cà phê trong ngõ, thử cà phê trứng và nghe chuyện khu phố cổ ra đời."], ["09:30", "Chợ và ẩm thực đường phố", "Đi dạo chợ dân sinh và học vài câu tiếng Việt."], ["10:00", "Bún chả hoặc bánh cuốn", "Ăn ở nơi người dân hay ăn và nghe nguồn gốc món ăn."], ["10:45", "Ngôi đền nhỏ giữa khu dân cư", "Ghé một ngôi đền yên tĩnh và trò chuyện về đời sống, văn hóa, thói quen của người Việt."]]}};
+
+let LANG='en';try{if(localStorage.getItem('cc-lang')==='vi')LANG='vi'}catch(e){}
+const t=(en,vi)=>LANG==='vi'?vi:en;
+const LN={English:'Tiếng Anh',Korean:'Tiếng Hàn',Chinese:'Tiếng Trung',Japanese:'Tiếng Nhật'};
+const lname=l=>t(l,LN[l]||l);
+const DAYVI={wk:'Tối trong tuần',sat:'Thứ Bảy',sun:'Chủ Nhật'};
+const ROUTEVI={cg:'Ngõ ngách Cầu Giấy',oq:'Phố Cổ: ẩm thực và văn hóa'};
+const dname=x=>t(DAYS[x],DAYVI[x]);
+const rname=x=>t(ROUTES[x],ROUTEVI[x]);
+const ptitle=i=>LANG==='vi'?TVI[i].title:prints[i].title;
+const major=m=>LANG!=='vi'?m:m.replace('English Teacher Education','Sư phạm Tiếng Anh').replace('English Language','Ngôn ngữ Anh').replace('Korean Language and Culture','Ngôn ngữ và Văn hóa Hàn Quốc').replace('Chinese Language and Culture','Ngôn ngữ và Văn hóa Trung Quốc').replace('Japanese Language and Culture','Ngôn ngữ và Văn hóa Nhật Bản').replace(/, (\d)\w\w year/,', năm $1');
 const A='assets/',MAIL='culturalcompanion@gmail.com';
 const OQ='Old Quarter food and culture',CG='Cầu Giấy alleys: student life',FEE='300,000 to 450,000 VND per group';
 // title, photo, w, h, gap (in the 1440x900 frame), keepX, keepY, placeholder, paper border, facts, note lines, photo credit
@@ -855,7 +895,7 @@ const TABLE=[
  ['“Life on the streets of Hanoi 2” by Vyacheslav Argenberg','https://commons.wikimedia.org/w/index.php?curid=85840493','CC BY 4.0']],
 ['The price','a-night-market-in-hanoi-s-old.jpg',368,420,48,.5,.5,'#2b2622',0,
  [['Fee','300,000 to 450,000 VND'],['For','The whole group, 1 to 4 guests'],['Extras','Food, tickets, transport'],['Cancel','24 hours before']],
- ['Agreed before we confirm, paid per walk.','80% goes to your student companion,','20% to running the project.'],
+ ['Agreed before we confirm, paid per walk.','The fee covers the whole group,','not each person.'],
  ['“A night market in Hanoi’s Old Quarter” by thalling55','https://commons.wikimedia.org/w/index.php?curid=142952318','CC BY 2.0']],
 ['Craft villages','bat-trang-pottery-and-ceramics-village-in.jpg',373,392,48,.5,.5,'#4a3a2a',0,
  [['Status','Coming later'],['When','After feedback from the first walks'],['Open now','Cầu Giấy and the Old Quarter'],['Length','2.5 to 3 hours']],
@@ -1116,7 +1156,7 @@ for(let s=0;s<4;s++){
 function fillThumbs(i){
   thumbBtns.forEach((b,s)=>{
     const j=(i+s)%n,ph=photos[j];
-    b.setAttribute('aria-label','Show '+prints[j].title);
+    b.setAttribute('aria-label',t('Show ','Xem ')+ptitle(j));
     b.style.backgroundImage=`url("${ph.url}")`;b.style.backgroundSize='cover';b.style.backgroundPosition=`${ph.kx*100}% ${ph.ky*100}%`;
   });
   markThumbs();
@@ -1150,11 +1190,11 @@ function trySoak(){
 /* ---------- project open / close ---------- */
 function fillProject(i){
   infoIdx=i;
-  const p=prints[i];
-  $('#pNo').textContent=`No ${pad(i+1)} / ${pad(n)}`;$('#pTitle').textContent=p.title;
+  const p=LANG==='vi'?TVI[i]:prints[i];
+  $('#pNo').textContent=`${t('No','Số')} ${pad(i+1)} / ${pad(n)}`;$('#pTitle').textContent=p.title;
   p.facts.forEach((f,k)=>{$('#fL'+(k+1)).textContent=f[0];$(['#fS','#fM','#fY','#fW'][k]).textContent=f[1]});
   fillSuggest(i);
-  const c=photos[i].credit;$('#pCred').innerHTML=`Photo: <a href="${c[1]}" target="_blank" rel="noopener">${c[0]}</a>, ${c[2]}`;
+  const c=photos[i].credit;$('#pCred').innerHTML=`${t('Photo','Ảnh')}: <a href="${c[1]}" target="_blank" rel="noopener">${c[0]}</a>, ${c[2]}`;
   $('#n1').textContent=p.note[0];$('#n2').textContent=p.note[1];$('#n3').textContent=p.note[2];
 }
 projEl.querySelectorAll('.t').forEach((e,i)=>e.style.setProperty('--i',i));
@@ -1438,7 +1478,7 @@ function ui(now,dt,P){
 function setCaption(i){
   if(i===capIdx||i<0)return;
   const first=capIdx<0;capIdx=i;
-  cntEl.textContent=`${pad(i+1)} / ${pad(n)}`;ttlEl.textContent=prints[i].title;
+  cntEl.textContent=`${pad(i+1)} / ${pad(n)}`;ttlEl.textContent=ptitle(i);
   if(!first&&!reduced&&ttlEl.animate)ttlEl.animate([{transform:'translateY(105%)'},{transform:'none'}],{duration:900,easing:'cubic-bezier(.16,1,.3,1)'});
   uiRects[1]=capEl.getBoundingClientRect();
 }
@@ -1451,7 +1491,7 @@ bTheme.addEventListener('click',()=>{
   const far=Math.max(Math.hypot(cx,cy),Math.hypot(W-cx,cy),Math.hypot(cx,Hh-cy),Math.hypot(W-cx,Hh-cy));
   const to=theme==='light'?'dark':'light';
   drop={from:theme,to,start:T(),d:dur(1.9),cx,cy,rmax:1.12*far+8,e:0,t:0};
-  bTheme.textContent=to==='dark'?'Light':'Dark';
+  themeLabel(to);
 });
 function paintDropText(){
   const now=T();drop.t=now-drop.start;drop.e=E.close(clamp(drop.t/drop.d));
@@ -1616,26 +1656,27 @@ function renderPeople(){
   const list=PEOPLE.filter(p=>(!flt.lang||p.l.some(x=>x[0]===flt.lang))&&(!flt.route||p.r.includes(flt.route))&&(!flt.day||p.d.includes(flt.day)));
   plist.innerHTML=list.length?list.map((p,q)=>{const i=PEOPLE.indexOf(p);return `<article class="prof${chosen===i?' sel':''}" style="--d:${q}">
     <div class="mono" aria-hidden="true">${initials(p.n)}</div>
-    <div><h3>${p.n}</h3><dl class="kv"><dt>Studies</dt><dd>${p.m}</dd><dt>Speaks</dt><dd>${p.l.map(x=>x[0]+' ('+x[1]+')').join(', ')}</dd><dt>Free</dt><dd>${p.d.map(x=>DAYS[x]).join(', ')}</dd><dt>Routes</dt><dd>${p.r.map(x=>x==='cg'?'Cầu Giấy':'Old Quarter').join(', ')}</dd><dt>Reviews</dt><dd>None yet, new companion</dd></dl></div>
-    <button class="chip pick" type="button" data-i="${i}" aria-pressed="${chosen===i}">${chosen===i?'Chosen':'Choose'}</button></article>`}).join('')
-    :'<p class="empty">No companion matches all three filters yet. Clear one, or send a request with “Any companion” and we will find someone.</p>';
+    <div><h3>${p.n}</h3><dl class="kv"><dt>${t('Studies','Chuyên ngành')}</dt><dd>${major(p.m)}</dd><dt>${t('Speaks','Ngôn ngữ')}</dt><dd>${p.l.map(x=>lname(x[0])+' ('+x[1]+')').join(', ')}</dd><dt>${t('Free','Rảnh')}</dt><dd>${p.d.map(dname).join(', ')}</dd><dt>${t('Routes','Tuyến')}</dt><dd>${p.r.map(x=>x==='cg'?'Cầu Giấy':t('Old Quarter','Phố Cổ')).join(', ')}</dd><dt>${t('Reviews','Đánh giá')}</dt><dd>${t('None yet, new companion','Chưa có, người đồng hành mới')}</dd></dl></div>
+    <button class="chip pick" type="button" data-i="${i}" aria-pressed="${chosen===i}">${chosen===i?t('Chosen','Đã chọn'):t('Choose','Chọn')}</button></article>`}).join('')
+    :`<p class="empty">${t('No companion matches all three filters yet. Clear one, or send a request with “Any companion” and we will find someone.','Chưa có người đồng hành khớp cả ba bộ lọc. Hãy bỏ bớt một bộ lọc, hoặc gửi yêu cầu với “Bất kỳ ai”, chúng mình sẽ tìm giúp bạn.')}</p>`;
 }
 function fillForm(){
   const p=chosen==null?null:PEOPLE[chosen];
   const routes=p?p.r:['cg','oq'],langs=p?p.l.map(x=>x[0]):['English','Korean','Chinese','Japanese'];
   const keepR=fR.value,keepL=flt.lang&&langs.includes(flt.lang)?flt.lang:fL.value;
-  fR.innerHTML=routes.map(r=>`<option value="${r}">${ROUTES[r]}</option>`).join('');
-  fL.innerHTML=langs.map(l=>`<option>${l}</option>`).join('');
+  fR.innerHTML=routes.map(r=>`<option value="${r}">${rname(r)}</option>`).join('');
+  fL.innerHTML=langs.map(l=>`<option value="${l}">${lname(l)}</option>`).join('');
   if(routes.includes(keepR||flt.route))fR.value=keepR||flt.route;
   if(langs.includes(keepL))fL.value=keepL;
-  $('#bTitle').textContent=p?'Walk with '+p.n:'Any companion';
-  $('#bSub').textContent=p?`Usually free: ${p.d.map(x=>DAYS[x]).join(', ')}.`:'We match you with a student who speaks your language.';
+  $('#bTitle').textContent=p?t('Walk with ','Đi cùng ')+p.n:t('Any companion','Bất kỳ ai');
+  $('#bSub').textContent=p?`${t('Usually free','Thường rảnh')}: ${p.d.map(dname).join(', ')}.`:t('We match you with a student who speaks your language.','Chúng mình sẽ ghép bạn với sinh viên nói ngôn ngữ của bạn.');
   summary();
 }
 function summary(){
   const n=+fN.value,f=x=>x.toLocaleString('en-US');
-  $('#sWalk').textContent=`${ROUTES[fR.value]}, ${n} guest${n>1?'s':''}, ${fL.value}`;
-  $('#sFee').textContent=`300,000 to 450,000 VND for the group`+(n>1?`, about ${f(300000/n)} to ${f(450000/n)} each`:'');
+  const g=LANG==='vi'?x=>x.toLocaleString('vi-VN'):f;
+  $('#sWalk').textContent=`${rname(fR.value)}, ${n} ${t(n>1?'guests':'guest','khách')}, ${lname(fL.value)}`;
+  $('#sFee').textContent=t('300,000 to 450,000 VND for the group','300.000 đến 450.000 đồng cho cả nhóm')+(n>1?`, ${t('about','khoảng')} ${g(300000/n)} ${t('to','đến')} ${g(450000/n)} ${t('each','mỗi người')}`:'');
 }
 document.querySelectorAll('.chips[data-f]').forEach(g=>g.addEventListener('click',e=>{
   const b=e.target.closest('.chip');if(!b)return;
@@ -1651,12 +1692,12 @@ fD.min=new Date(Date.now()+864e5).toISOString().slice(0,10);
 $('#book').addEventListener('submit',e=>{
   e.preventDefault();
   const name=$('#fName').value.trim(),mail=$('#fMail').value.trim(),msg=$('#bMsg');
-  if(!fD.value||!name||!/^\S+@\S+\.\S+$/.test(mail)){msg.textContent='Please add a date, your name and an email we can reply to.';return}
+  if(!fD.value||!name||!/^\S+@\S+\.\S+$/.test(mail)){msg.textContent=t('Please add a date, your name and an email we can reply to.','Vui lòng điền ngày, tên và email để chúng mình phản hồi.');return}
   const p=chosen==null?null:PEOPLE[chosen];
   const body=[`Companion: ${p?p.n:'Any companion'}`,`Route: ${ROUTES[fR.value]}`,`Language: ${fL.value}`,`Guests: ${fN.value}`,`Date: ${fD.value}`,`Start: ${$('#fTime').value}`,`Name: ${name}`,`Reply to: ${mail}`,`Notes: ${$('#fNote').value||'-'}`].join('\n');
   // shortcut: no form backend yet, so the request goes out as an email; swap for a Google Form or API before launch
   location.href=`mailto:${MAIL}?subject=${encodeURIComponent('Walk request: '+ROUTES[fR.value]+', '+fD.value)}&body=${encodeURIComponent(body)}`;
-  msg.textContent='Your email app should open with the request written. Send it and we reply within 24 hours.';
+  msg.textContent=t('Your email app should open with the request written. Send it and we reply within 24 hours.','Ứng dụng email sẽ mở với yêu cầu đã soạn sẵn. Bạn chỉ cần bấm gửi, chúng mình sẽ trả lời trong 24 giờ.');
 });
 renderPeople();fillForm();
 
@@ -1681,8 +1722,8 @@ function routeOf(i){const f=prints[i].facts.find(x=>x[0]==='Route');return f?(f[
 function fillSuggest(i){
   const r=routeOf(i),pool=PEOPLE.map((p,k)=>[p,k]).filter(([p])=>!r||p.r.includes(r));
   const pick=[0,1,2].map(j=>pool[(i+j)%pool.length]).filter((v,j,a)=>a.indexOf(v)===j);
-  $('#sgLab').textContent=r?`Suggested companions for this walk`:'Companions you could walk with';
-  $('#sgRow').innerHTML=pick.map(([p,k])=>`<button class="sgb" type="button" data-k="${k}" data-r="${r}"><i aria-hidden="true">${initials(p.n)}</i><span><b>${p.n}</b><small>${p.l.map(x=>x[0]).join(', ')}, ${p.d.map(x=>DAYS[x]).join(', ')}</small></span></button>`).join('');
+  $('#sgLab').textContent=r?t('Suggested companions for this walk','Người đồng hành gợi ý cho tuyến này'):t('Companions you could walk with','Những người đồng hành bạn có thể chọn');
+  $('#sgRow').innerHTML=pick.map(([p,k])=>`<button class="sgb" type="button" data-k="${k}" data-r="${r}"><i aria-hidden="true">${initials(p.n)}</i><span><b>${p.n}</b><small>${p.l.map(x=>lname(x[0])).join(', ')}, ${p.d.map(dname).join(', ')}</small></span></button>`).join('');
 }
 $('#sgRow').addEventListener('click',e=>{
   const b=e.target.closest('.sgb');if(!b)return;
@@ -1697,7 +1738,7 @@ $('#sgRow').addEventListener('click',e=>{
 
 /* ---------- v4: menu, active nav, route map, roadmap ---------- */
 const menuBtn=$('#menuBtn');
-menuBtn.addEventListener('click',()=>{const on=document.body.classList.toggle('menu');menuBtn.setAttribute('aria-expanded',on);menuBtn.textContent=on?'Close':'Menu'});
+menuBtn.addEventListener('click',()=>{const on=document.body.classList.toggle('menu');menuBtn.setAttribute('aria-expanded',on);menuBtn.textContent=on?t('Close','Đóng'):'Menu'});
 document.querySelectorAll('#nav a').forEach(a=>a.addEventListener('click',()=>{document.body.classList.remove('menu');menuBtn.setAttribute('aria-expanded','false');menuBtn.textContent='Menu';if(a.getAttribute('href')==='#ring')closeProject()}));
 const navIO=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const id=e.target.id;document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+id))}}),{rootMargin:'-45% 0px -50% 0px'});
 ['ring','about','why','routes','find','how','prices','join','faq','contact'].forEach(id=>{const el=document.getElementById(id);if(el)navIO.observe(el)});
@@ -1726,22 +1767,23 @@ const MAPS={
           [460,360,'10:00','Bún chả or bánh cuốn','Eat where the neighbours eat and hear where the dish comes from.','assets/bun-cha-hanoi.jpg'],
           [640,200,'10:45','A small temple among the houses','Visit a quiet temple and talk about daily life, culture and habits in Vietnam.','assets/hanoi-temple-of-literature.jpg']]}};
 const mapEl=$('#map');
+function mapData(r){const m=MAPS[r];if(LANG!=='vi')return m;const v=MAPVI[r];return Object.assign({},m,v,{stops:m.stops.map((s,k)=>[s[0],s[1],v.stops[k][0],v.stops[k][1],v.stops[k][2],s[5]])})}
 function showStop(r,k){
-  const st=MAPS[r].stops[k];
+  const st=mapData(r).stops[k];
   mapEl.querySelectorAll('.pin').forEach((p,i)=>p.classList.toggle('on',i===k));
   $('#stop').innerHTML=`<img src="${st[5]}" alt="${st[3]}" loading="lazy"><h4>${k+1}. ${st[3]}</h4><p class="fine"><span class="t">${st[2]}</span>. ${st[4]}</p>`;
 }
 function drawMap(r){
-  const m=MAPS[r];
+  const m=mapData(r);
   $('#rName').textContent=m.name;
   $('#rFacts').innerHTML=m.facts.map(f=>`<dt>${f[0]}</dt><dd>${f[1]}</dd>`).join('');
   $('#rText').textContent=m.text;
-  $('#stop').innerHTML='<p class="fine">Tap a numbered pin on the map to see the stop.</p>';
+  $('#stop').innerHTML=`<p class="fine">${t('Tap a numbered pin on the map to see the stop.','Bấm vào một ghim có số trên bản đồ để xem điểm dừng.')}</p>`;
   mapEl.innerHTML=(m.water?`<path class="water" d="${m.water}"/>`:'')+
     m.streets.map((d,i)=>`<path class="street${i%2?' s2':''}" d="${d}"/>`).join('')+
     m.areas.map(a=>`<text class="area" x="${a[1]}" y="${a[2]}">${a[0]}</text>`).join('')+
     `<path class="route" d="${m.route}"/>`+
-    m.stops.map((st,k)=>`<g class="pin" tabindex="0" role="button" aria-label="Stop ${k+1}: ${st[3]}" data-k="${k}"><circle cx="${st[0]}" cy="${st[1]}" r="22"/><text x="${st[0]}" y="${st[1]+6}">${k+1}</text><text class="lbl" x="${st[0]}" y="${st[1]+48}">${m.short[k]}</text></g>`).join('');
+    m.stops.map((st,k)=>`<g class="pin" tabindex="0" role="button" aria-label="${t('Stop','Điểm dừng')} ${k+1}: ${st[3]}" data-k="${k}"><circle cx="${st[0]}" cy="${st[1]}" r="22"/><text x="${st[0]}" y="${st[1]+6}">${k+1}</text><text class="lbl" x="${st[0]}" y="${st[1]+48}">${m.short[k]}</text></g>`).join('');
   const rt=mapEl.querySelector('.route'),L=rt.getTotalLength();
   if(!reduced&&rt.animate)rt.animate([{strokeDashoffset:L},{strokeDashoffset:0}],{duration:1400,easing:'cubic-bezier(.22,1,.36,1)'});
 }
@@ -1761,12 +1803,33 @@ function drawRoad(){
 addEventListener('scroll',drawRoad,{passive:true});drawRoad();
 addEventListener('resize',fitBig);
 
+
+/* ---------- language switch: English / Vietnamese ---------- */
+const bLang=$('#bLang');
+function themeLabel(next){const dark=(next||theme)==='dark';bTheme.textContent=dark?t('Light','Nền sáng'):t('Dark','Nền tối')}
+function applyLang(){
+  document.documentElement.lang=LANG;
+  document.querySelectorAll('[data-vi]').forEach(el=>{if(el.dataset.en==null)el.dataset.en=el.innerHTML;el.innerHTML=LANG==='vi'?el.dataset.vi:el.dataset.en});
+  bLang.querySelectorAll('b').forEach(b=>b.classList.toggle('on',b.textContent.toLowerCase()===LANG));
+  themeLabel(drop?drop.to:theme);
+  renderPeople();fillForm();drawMap(curRoute);
+  if(state!=='closed'&&infoIdx>=0)fillProject(infoIdx);
+  if(openIdx>=0)fillThumbs(openIdx);
+  capIdx=-1;readUiRects();
+}
+bLang.addEventListener('click',()=>{LANG=LANG==='vi'?'en':'vi';try{localStorage.setItem('cc-lang',LANG)}catch(e){}applyLang()});
+if(LANG==='vi')applyLang();
+// the Front view button only makes sense while the ring is on screen
+const ringVis=()=>document.body.classList.toggle('ringv',Math.abs(scrollY-introH)<Hh*.55);
+addEventListener('scroll',ringVis,{passive:true});
+
 /* ---------- start ---------- */
 buildPrints();
 layout();
 loadPhotos();
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{layout();capIdx=-1});
-requestAnimationFrame(t=>{last=t/1000;frame(t)});})();
+requestAnimationFrame(t=>{last=t/1000;frame(t)});
+ringVis();})();
 </script>
 </body>
 </html>
